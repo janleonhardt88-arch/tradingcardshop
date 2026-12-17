@@ -75,7 +75,7 @@ header{
 .hd-dot.open{background:var(--good-hi);box-shadow:0 0 0 3px rgba(34,197,94,.2)}
 .hgrow{flex:1;min-width:0}
 .lvl{
-  font:700 9.5px/1 var(--mono);color:var(--mute);letter-spacing:.4px;
+  font:700 10.5px/1 var(--body);color:var(--mute);letter-spacing:.4px;
   display:flex;flex-direction:column;gap:5px;align-items:flex-end;
 }
 .bar{
@@ -405,13 +405,13 @@ nav button.ping::after{
   background:linear-gradient(128deg,rgba(255,255,255,.32) 0 18%,transparent 19% 68%,rgba(255,255,255,.16) 69% 76%,transparent 77%);
 }
 .slab .lab{
-  font:700 8.5px/1 var(--mono);letter-spacing:.4px;
+  font:700 9px/1 var(--body);letter-spacing:.4px;
   background:linear-gradient(180deg,#1c2a44,#10192b);color:var(--ink);
   border-radius:4px;padding:4px 5.5px;margin-bottom:4px;
   display:flex;justify-content:space-between;align-items:center;white-space:nowrap;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1.5px 0 #c85d0b;
 }
-.slab .lab b{color:#ffd452;font-size:10px}
+.slab .lab b{color:#ffd452;font:700 10px/1 var(--mono)}
 
 /* Reserve the final slab size during inspection so the card stays still. */
 .inspection{position:relative;width:45%;margin:12px 10px 14px 5px}
@@ -448,7 +448,7 @@ nav button.ping::after{
     inset 0 0 0 5.2cqw rgba(243,200,66,.55);
   align-items:center;justify-content:center;
 }
-.back .in svg{width:77%;filter:drop-shadow(0 2cqw 0 #071733)}
+.back .in svg{width:77%;aspect-ratio:1;filter:drop-shadow(0 2cqw 0 #071733)}
 .back .in span{
   font:400 12cqw/.92 var(--display);color:#ffe055;text-align:center;
   transform:rotate(-8deg);
@@ -729,7 +729,7 @@ button.cell:active{transform:scale(.96)}
 .blink{animation:blink 1s steps(1) infinite}.blink.b2{animation-delay:.5s}
 @keyframes blink{50%{opacity:.22}}
 .pile{position:absolute;inset:0;width:100%;height:100%;animation:rise .35s both}
-.hint{font:700 14px/1.4 var(--body);color:var(--mute);text-align:center;min-height:36px}
+.hint{font:700 14px/1.4 var(--body);color:var(--mute);text-align:center;min-height:40px}
 .hint b{color:var(--sticker)}
 .x5{
   position:absolute;right:-14px;top:-14px;
@@ -771,7 +771,7 @@ button.cell:active{transform:scale(.96)}
   display:grid;grid-template-columns:76px 1fr 82px;gap:8px;align-items:center;
   font-size:13px;font-weight:700;
 }
-.dem b{font:700 10.5px/1 var(--mono);text-align:right;white-space:nowrap}
+.dem b{font:700 11.5px/1 var(--body);text-align:right;white-space:nowrap}
 .dbar{
   height:10px;border-radius:999px;background:var(--felt-lo);overflow:hidden;
   box-shadow:inset 0 1px 2px rgba(15,24,42,.12);
@@ -1823,7 +1823,7 @@ function pkH(s,cls=""){
     <path d="M0 102Q50 113 100 102V130H0Z" fill="${s.col}" opacity=".28"/>
     <g transform="translate(2 17) scale(.23)">${rat}</g>
     <g transform="translate(86 29)"><circle r="11.5" fill="#171833" stroke="#ffda77" stroke-width="1.5"/><path d="${mark}" fill="#ffda77" fill-rule="evenodd" transform="scale(.82)"/></g>
-    <g font-family="Bagel Fat One,Arial Black,sans-serif" text-anchor="middle" fill="#fff9df" font-size="16"><text x="50" y="112">${a}</text><text x="50" y="126" fill="#ffdc83">${b}</text></g>
+    <g font-family="Bagel Fat One,Arial Black,sans-serif" text-anchor="middle" fill="#fff9df" font-size="16"><text x="50" y="111">${a}</text><text x="50" y="125" fill="#ffdc83">${b}</text></g>
     <rect y="14" width="100" height="116" fill="url(#${id})"/></svg></span>`}
 
 
@@ -1888,7 +1888,7 @@ function shopSVG(cs){const L=S.lvl,u=S.upg,o=[],p=s=>o.push(s),tier=L>=5?2:L>=3?
   if(tier===0)p(`<path d="M70 0v20" stroke="#2c313a" stroke-width="1.2"/><circle cx="70" cy="23" r="10" fill="#fff3b0" opacity=".18"/><circle cx="70" cy="23" r="4.2" fill="#fff5be"/>`);
   else[62,118,246,300].forEach(x=>p(`<path d="M${x} 0v10" stroke="#1e2430" stroke-width="1.6"/><path d="M${x-7} 21l-12 46h38l-12-46z" fill="url(#sh_cone)"/><path d="M${x-9.5} 20q9.5-14 19 0z" fill="${tier===2?"url(#sh_brass)":"#222a38"}"/><ellipse cx="${x}" cy="20.5" rx="7.2" ry="2" fill="#fff6c4"/>`));
   const n=u.sign;
-  if(n===0)p(`<g transform="rotate(-3.5 180 22)"><rect x="140" y="12" width="80" height="22" rx="1" fill="rgba(0,0,0,.18)"/><rect x="140" y="10" width="80" height="22" rx="1" fill="#cca976" stroke="#997748" stroke-width=".8"/><rect x="136" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><rect x="213" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><g transform="translate(142 12) scale(.18)">${rat}</g><text x="189" y="25.5" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="12" fill="#3a2714">card shop</text></g>`);
+  if(n===0)p(`<g transform="rotate(-3.5 180 22)"><rect x="140" y="12" width="80" height="22" rx="1" fill="rgba(0,0,0,.18)"/><rect x="140" y="10" width="80" height="22" rx="1" fill="#cca976" stroke="#997748" stroke-width=".8"/><rect x="136" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><rect x="213" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><g transform="translate(142 12) scale(.18)">${rat}</g><text x="189" y="24.5" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="10" textLength="51" lengthAdjust="spacingAndGlyphs" fill="#3a2714">card shop</text></g>`);
   else{p(`<rect x="126" y="8" width="108" height="30" rx="6" fill="rgba(0,0,0,.24)"/><rect x="126" y="6" width="108" height="30" rx="6" fill="${n===1?"#784820":"#111c26"}" stroke="${n===1?"#4a280e":"#2b3d52"}" stroke-width="2"/><g transform="translate(129 9) scale(.24)">${rat}</g><text x="192" y="26" textLength="73" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="15" fill="${n===1?"#fbf2de":"#ffd942"}" ${n>=2?'style="filter:drop-shadow(0 0 3.5px rgba(255,212,46,.85))"':""}>PACK RAT</text>`);
     if(n>=3)p(`<path d="M134 42.5h92" stroke="#ff569c" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #ff569c)"/>`);
     if(n>=4)for(let i=0;i<15;i++)p(`<circle cx="${126+i*7.7}" cy="6" r="2.1" fill="#fff5b8" class="blink${i%2?" b2":""}"/><circle cx="${126+i*7.7}" cy="36" r="2.1" fill="#fff5b8" class="blink${i%2?"":" b2"}"/>`)}
@@ -2119,7 +2119,7 @@ A.binder=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}"
     const set=BYSET[s.k],got=set.filter(c=>S.seen[c.k]).length;
     return `<h3 style="margin-top:6px">${s.n} · 24 + 1</h3><div class="sub">${tx("Found")} · ${got}/${set.length}</div>
       <div class="grid four">${set.map(c=>S.seen[c.k]?
-        `<button class="cell album-slot" data-a="inspect" data-k="${c.k}" aria-label="${c.name} · ${c.no}">${cardH(c)}<span class="cap">${c.no===25?"✦ ":""}${String(c.no).padStart(2,"0")}</span></button>`:
+        `<button class="cell album-slot" aria-haspopup="dialog" data-a="inspect" data-k="${c.k}" aria-label="${c.name} · ${c.no}">${cardH(c)}<span class="cap">${c.r==="X"?"✦ ":""}${String(c.no).padStart(2,"0")}</span></button>`:
         `<div class="cell"><span class="card blank"><span class="in">${c.r==="X"?"✦":String(c.no).padStart(2,"0")}</span></span></div>`).join("")}</div>`}).join("")}`);
 A.inspect=d=>{
   const list=SETS.flatMap(s=>BYSET[s.k]).filter(c=>S.seen[c.k]),view=$("#detail");
