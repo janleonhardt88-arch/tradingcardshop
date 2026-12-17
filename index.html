@@ -461,6 +461,28 @@ nav button.ping::after{
   font:700 9cqw/1 var(--mono);
 }
 
+/* Album detail stays above the scrolled binder. */
+.secret-no{
+  display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;
+  padding:.24em .55em;border-radius:1em;background:linear-gradient(115deg,#c98929,#fff3a6 44%,#e6a739);
+  color:#381d08;text-shadow:none;box-shadow:inset 0 1px 0 #fff6bd,0 1px 2px #0005;
+}
+.secret-no svg{width:1.15em;height:1.15em;fill:currentColor}
+.album-slot .cap{text-align:center}
+#detail{
+  position:fixed;inset:0;margin:auto;padding:16px;border:0;width:100%;height:100%;
+  max-width:480px;max-height:none;background:radial-gradient(ellipse at 50% 40%,#264673,#0e172c 76%);
+  color:#fff;overscroll-behavior:contain;
+}
+#detail::backdrop{background:#0e172ce8}
+#detail[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px}
+#detail .x{width:44px;height:44px}
+#detail figure{width:min(100%,360px,calc((100dvh - 200px) / 1.4));min-width:154px;flex:none;touch-action:pan-y pinch-zoom}
+#detail figcaption{font-weight:700;text-align:center;margin:0 -8px 18px;line-height:1.45}
+#detail .turn{width:46px;height:46px;border-radius:50%;background:#ffffff20;font-size:24px}
+#detail .turn:disabled{opacity:.3}
+#detail .num{font-size:13px;text-align:center;min-width:110px}
+@media(max-height:520px){#detail[open]{justify-content:flex-start}}
 /* grids & cells */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
 .grid.four{grid-template-columns:repeat(4,1fr);gap:10px 8px}
@@ -846,6 +868,7 @@ button.cell:active{transform:scale(.96)}
   <main id="main"></main>
   <nav id="nav"></nav>
   <div id="sheet" class="ov"></div>
+  <dialog id="detail" aria-labelledby="detailTitle"></dialog>
   <div id="rip" class="ov"></div>
   <div id="toast"></div>
 </div>
@@ -937,6 +960,7 @@ const DE={
  "Buy 1":"1 kaufen","Box of 10 · {}":"10er-Box · {0}","Rip a pack":"Pack öffnen","Rip 5":"5 öffnen",
  "On the counter for sale":"Liegt zum Verkauf aus","Held back from customers":"Für Kunden zurückgehalten",
  /* stock */
+ "Close":"Schließen","Previous card":"Vorige Karte","Next card":"Nächste Karte","Found":"Gefunden",
  "Singles":"Einzelkarten","Case":"Vitrine","Back":"Lager","Auction":"Auktion",
  "Customers only buy singles from the case. An orange sticker means you're 30% or more over market.":"Kunden kaufen Einzelkarten nur aus der Vitrine. Ein oranges Preisschild heißt: Du liegst 30% oder mehr über Marktwert.",
  "The case is empty.":"Die Vitrine ist leer.","Move cards in from the backroom, or let the shop pick your best ones.":"Hol Karten aus dem Lager, oder lass den Laden deine besten aussuchen.",
@@ -1763,8 +1787,17 @@ function art(c){if(c.r==="X")return ultraArt(c);const r=mulberry(hash(c.k+"art")
   if("HS".includes(c.r)){for(let i=0;i<4;i++){const sx=(14+r()*72).toFixed(1),sy=(10+r()*62).toFixed(1),sz=(2.2+r()*2.2).toFixed(1);spk+=`<path d="M${sx} ${(+sy-sz).toFixed(1)}l${(sz*.32).toFixed(1)} ${(sz*.68).toFixed(1)} ${(sz*.68).toFixed(1)} ${(sz*.32).toFixed(1)}-${(sz*.68).toFixed(1)} ${(sz*.32).toFixed(1)}-${(sz*.32).toFixed(1)} ${(sz*.68).toFixed(1)}-${(sz*.32).toFixed(1)}-${(sz*.68).toFixed(1)}-${(sz*.68).toFixed(1)}-${(sz*.32).toFixed(1)} ${(sz*.68).toFixed(1)}-${(sz*.32).toFixed(1)}z" fill="${c.r==="S"?"#fff4a3":"#fff"}" opacity=".9"/>`}}
   return o+`<ellipse cx="50" cy="77.5" rx="28" ry="4.5" fill="#0d1322" opacity=".22"/><ellipse cx="50" cy="77.5" rx="18" ry="2.6" fill="#0d1322" opacity=".18"/><g transform="translate(50 48) scale(${fl*sc} ${sc}) translate(-50 -48)">${back}${g}${front}<g transform="translate(${top[0]} ${top[1]-(!isNew&&F===3?9:0)})${!isNew&&F===3?" scale(.7)":""}">${ACC[c.el.k]}</g></g>${spk}</svg>`}
 const artCache={};
+let printSerial=0;
+// Repeated copies on a page must not share SVG paint server IDs.
+function printArt(c){
+  const svg=artCache[c.k]||(artCache[c.k]=art(c));
+  return svg.replaceAll(`a_${c.k}_`,`print${++printSerial}_`)}
+function numberH(c){
+  const no=`${c.set.k.toUpperCase()} ${String(c.no).padStart(2,"0")}/24`;
+  return c.r==="X"?`<span class="secret-no"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 0L13 3H17V7L20 10L17 13V17H13L10 20L7 17H3V13L0 10L3 7V3H7ZM10 4L8 8L4 10L8 12L10 16L12 12L16 10L12 8Z"/></svg>${no}</span>`:no}
+
 function cardH(c,it){const w=it&&!it.g?(it.cond<5?" w2":it.cond<7?" w1":""):"";
-  const inner=`<span class="card r-${c.r}${w}" style="--h:${c.el.h}"><span class="in"><span class="c-top"><span class="c-name">${c.name}</span><span class="c-pow">${c.pow}</span></span><span class="c-art">${artCache[c.k]||(artCache[c.k]=art(c))}</span><span class="c-line">${tx(c.el.n)} · ${RN[c.r]}</span><span class="c-foot"><span>${c.set.k.toUpperCase()} ${String(c.no).padStart(2,"0")}/24</span><span>${RS[c.r]}</span></span></span></span>`;
+  const inner=`<span class="card r-${c.r}${w}" style="--h:${c.el.h}"><span class="in"><span class="c-top"><span class="c-name">${c.name}</span><span class="c-pow">${c.pow}</span></span><span class="c-art">${printArt(c)}</span><span class="c-line">${tx(c.el.n)} · ${RN[c.r]}</span><span class="c-foot"><span>${numberH(c)}</span><span>${RS[c.r]}</span></span></span></span>`;
   return it&&it.g?`<span class="slab" style="display:block"><span class="lab"><span>PRG</span><b>${it.cond}</b></span>${inner}</span>`:inner}
 // The icon's three cards, pink ears and single tooth, simplified for the smallest sign.
 const rat=`<g stroke="#191e30" stroke-width="3" stroke-linejoin="round">
@@ -1793,10 +1826,9 @@ const jacket={
  sl:["M0 87Q12 78 25 89T50 94T75 89T100 87","M0-10L3-3L10-2L5 3L6 9L0 6L-6 9L-5 3L-10-2L-3-3Z"],
  vs:["M0 74L15 91L28 85L50 101L72 85L85 91L100 74","M0-10L9-5V5L0 10L-9 5V-5ZM0-5L-4 0L0 5L4 0Z"]
 };
-let packSerial=0;
 function pkH(s,cls=""){
-  const [trim,mark]=jacket[s.k],[a,b]=s.n.split(" "),id="wrap"+(++packSerial);
-  const c=CARDS[s.k+"25"],cover=(artCache[c.k]||(artCache[c.k]=art(c))).replaceAll(`a_${c.k}_`,id+"_");
+  const [trim,mark]=jacket[s.k],[a,b]=s.n.split(" "),id="wrap"+(++printSerial);
+  const c=CARDS[s.k+"25"],cover=printArt(c);
   return `<span class="pk ${cls}" style="--c:${s.col}"><svg viewBox="0 0 100 144" preserveAspectRatio="none" role="img" aria-label="${s.n} · ${c.name}">
     <defs><linearGradient id="${id}" x2="1" y2=".24"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
     <g transform="translate(0 15)">${cover.replace("<svg ",'<svg width="100" height="84" ')}</g>
@@ -2087,7 +2119,36 @@ function openItem(id){const it=S.inv.find(i=>i.id===id);if(!it)return A.close();
   if(v>=5&&it.st!=="mine")h+=`<button class="btn ghost" data-a="auction" data-id="${id}">${tr`List at auction · 3 days`}</button>`;
   sheet(h)}
 function sheet(h){const s=$("#sheet");s.innerHTML=`<div class="box" style="position:relative">${h}</div>`;s.classList.add("on")}
-A.binder=()=>sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tr`The binder`}</h2><p class="sub">${tr`Every card you've ever had in your hands.`}</p>${SETS.map(s=>{const got=BYSET[s.k].filter(c=>S.seen[c.k]).length;return`<h3 style="margin-top:6px">${s.n} · ${got}/${BYSET[s.k].length}</h3><div class="grid four">${BYSET[s.k].map(c=>S.seen[c.k]?`<div class="cell">${cardH(c)}</div>`:`<div class="cell"><span class="card blank"><span class="in">${String(c.no).padStart(2,"0")}</span></span></div>`).join("")}</div>`}).join("")}`);
+A.binder=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`The binder`}</h2><p class="sub">${tr`Every card you've ever had in your hands.`}</p>
+  ${SETS.map(s=>{
+    const set=BYSET[s.k],got=set.filter(c=>S.seen[c.k]).length;
+    return `<h3 style="margin-top:6px">${s.n} · 24 + 1</h3><div class="sub">${tx("Found")} · ${got}/${set.length}</div>
+      <div class="grid four">${set.map(c=>S.seen[c.k]?
+        `<button class="cell album-slot" data-a="inspect" data-k="${c.k}" aria-label="${c.name} · ${c.no}">${cardH(c)}<span class="cap">${c.no===25?"✦ ":""}${String(c.no).padStart(2,"0")}</span></button>`:
+        `<div class="cell"><span class="card blank"><span class="in">${c.r==="X"?"✦":String(c.no).padStart(2,"0")}</span></span></div>`).join("")}</div>`}).join("")}`);
+A.inspect=d=>{
+  const list=SETS.flatMap(s=>BYSET[s.k]).filter(c=>S.seen[c.k]),view=$("#detail");
+  let i=list.findIndex(c=>c.k===d.k),start;
+  if(i<0)return;
+  view.innerHTML=`<button class="x" aria-label="${tx("Close")}">✕</button><figure aria-live="polite"></figure>
+    <div class="row"><button class="turn" aria-label="${tx("Previous card")}">‹</button><span class="num"></span><button class="turn" aria-label="${tx("Next card")}">›</button></div>`;
+  const figure=view.querySelector("figure"),[prev,next]=view.querySelectorAll(".turn");
+  function show(step){
+    i=(i+step+list.length)%list.length;
+    const c=list[i];
+    figure.innerHTML=`<figcaption id="detailTitle">${c.name}<br>${c.set.n}</figcaption>${cardH(c)}`;
+    view.querySelector(".num").innerHTML=numberH(c)}
+  prev.disabled=next.disabled=list.length===1;
+  prev.onclick=()=>show(-1);next.onclick=()=>show(1);
+  view.querySelector(".x").onclick=()=>view.close();
+  view.onkeydown=e=>{if(e.key==="ArrowLeft")show(-1);if(e.key==="ArrowRight")show(1)};
+  figure.onpointerdown=e=>{if(e.isPrimary){start=[e.clientX,e.clientY];figure.setPointerCapture(e.pointerId)}};
+  figure.onpointercancel=()=>{start=null};
+  figure.onpointerup=e=>{
+    if(!start||!e.isPrimary)return;
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+    if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)show(dx<0?1:-1)};
+  show(0);view.showModal()};
 
 /* deals */
 function buyDeal(d,price){money(-price);tt("deal",price);S.deals=S.deals.filter(x=>x!==d);const got=d.cards.map(([k,c])=>addItem(k,c));const tv=got.reduce((a,[i])=>a+val(i),0);
