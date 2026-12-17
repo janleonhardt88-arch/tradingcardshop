@@ -439,8 +439,9 @@ nav button.ping::after{
     inset 0 0 0 5.2cqw rgba(243,200,66,.55);
   align-items:center;justify-content:center;
 }
+.back .in svg{width:77%;filter:drop-shadow(0 2cqw 0 #071733)}
 .back .in span{
-  font:400 13.5cqw/.92 var(--display);color:#ffe055;text-align:center;
+  font:400 12cqw/.92 var(--display);color:#ffe055;text-align:center;
   transform:rotate(-8deg);
   text-shadow:0 1.2cqw 0 #0a142c,0 0 4cqw rgba(255,212,46,.35);
   padding:4cqw 5cqw;border-radius:4cqw;
@@ -563,12 +564,8 @@ button.cell:active{transform:scale(.96)}
 }
 .pk::before{top:0;border-bottom:1px solid rgba(0,0,0,.2)}
 .pk::after{bottom:0;border-top:1px solid rgba(0,0,0,.2)}
-.pk span{
-  font:400 13px/.95 var(--display);color:#fff;text-align:center;
-  transform:rotate(-8deg);
-  text-shadow:0 2px 0 rgba(0,0,0,.42),0 0 10px rgba(0,0,0,.24);
-  padding:4px 5px;position:relative;z-index:1;
-}
+.pk>svg{position:absolute;width:100%;height:100%;inset:0}
+.pk::before,.pk::after{z-index:1}
 .pk.lock{filter:grayscale(.95) brightness(.65);opacity:.85}
 
 /* overlays */
@@ -634,7 +631,6 @@ button.cell:active{transform:scale(.96)}
 .stage{width:min(62vw,252px);aspect-ratio:5/7.2;position:relative;z-index:1}
 .bigpk{position:absolute;inset:0;width:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
 .bigpk .pk{width:100%;height:100%;aspect-ratio:auto;border-radius:12px}
-.bigpk .pk span{font-size:34px;line-height:.95}
 .bigpk .lid{
   position:absolute;left:-2%;right:-2%;top:-1%;height:11.5%;
   background:
@@ -1728,13 +1724,47 @@ const artCache={};
 function cardH(c,it){const w=it&&!it.g?(it.cond<5?" w2":it.cond<7?" w1":""):"";
   const inner=`<span class="card r-${c.r}${w}" style="--h:${c.el.h}"><span class="in"><span class="c-top"><span class="c-name">${c.name}</span><span class="c-pow">${c.pow}</span></span><span class="c-art">${artCache[c.k]||(artCache[c.k]=art(c))}</span><span class="c-line">${tx(c.el.n)} · ${RN[c.r]}</span><span class="c-foot"><span>${c.set.k.toUpperCase()} ${String(c.no).padStart(2,"0")}/24</span><span>${RS[c.r]}</span></span></span></span>`;
   return it&&it.g?`<span class="slab" style="display:block"><span class="lab"><span>PRG</span><b>${it.cond}</b></span>${inner}</span>`:inner}
-const backH=`<span class="card back"><span class="in"><span>PACK<br>RAT</span></span></span>`;
+// The icon's three cards, pink ears and single tooth, simplified for the smallest sign.
+const rat=`<g stroke="#191e30" stroke-width="3" stroke-linejoin="round">
+  ${["#35a9ed","#ed6033","#36db56"].map((fill,i)=>`<g transform="rotate(${(i-1)*23} 50 83)"><rect x="34" y="5" width="32" height="46" rx="4" fill="#fff5df"/><rect x="39" y="10" width="22" height="32" rx="2" fill="${fill}" stroke="none"/><circle cx="50" cy="21" r="5" fill="#fff" stroke="none"/></g>`).join("")}
+  ${[26,74].map(x=>`<circle cx="${x}" cy="46" r="18" fill="#9298a5"/><circle cx="${x}" cy="46" r="10" fill="#ffaabb" stroke="none"/>`).join("")}
+  <circle cx="50" cy="66" r="29" fill="#b3b8c2"/><ellipse cx="50" cy="76" rx="16" ry="11" fill="#fff" stroke="none"/>
+  <path d="M35 74L14 70M35 78L15 83M65 74L86 70M65 78L85 83" stroke-width="2" stroke-linecap="round"/>
+  <rect x="46" y="82" width="8" height="8" rx="2" fill="#fff" stroke-width="1.5"/>
+  <g stroke="none"><circle cx="50" cy="70" r="6" fill="#f45379"/><circle cx="38" cy="59" r="5.6"/><circle cx="62" cy="59" r="5.6"/>
+  <g fill="#fff"><circle cx="36" cy="57" r="2"/><circle cx="60" cy="57" r="2"/><circle cx="48" cy="68" r="1.6"/></g></g></g>`;
+const backH=`<span class="card back"><span class="in"><svg viewBox="0 0 100 100">${rat}</svg><span>PACK RAT</span></span></span>`;
 const itemCap=it=>it.g?"PRG "+it.cond:brkS(it.cond);
 function cellH(it,opt={}){const c=CARDS[it.k];let tg="";
   if(opt.price&&it.st==="case"){const q=it.p/val(it);tg=`<span class="tag${q>1.3?" hot":""}">${fmt(it.p)}</span>`}
   else if(opt.value)tg=`<span class="tag pale">${fmt(val(it))}</span>`;
   return`<button class="cell" data-a="item" data-id="${it.id}">${opt.isNew?`<span class="new">${tr`NEW`}</span>`:""}${cardH(c,it)}${tg}<span class="cap">${itemCap(it)} · ${c.name}</span></button>`}
-const pkH=(s,cls="")=>`<span class="pk ${cls}" style="--c:${s.col}"><span>${s.n.replace(" ","<br>")}</span></span>`;
+// Printed die-cut borders and mint marks. Coordinates are in the 100-unit wrapper.
+const jacket={
+ kc:["M0 81L12 95L10 86L29 98L25 91L50 99L69 90L65 97L88 86L85 94L100 77","M1 9Q-9 8-7-2L-4 1Q0-3-1-10Q6-6 5 1L8-2Q10 7 1 9"],
+ gh:["M0 80Q50 117 100 80","M4-9A9 9 0 1 0 9 4A8 8 0 0 1 4-9"],
+ sf:["M0 74L30 92L20 93L50 101L80 93L70 92L100 74","M2-10L-8 2H-1L-3 10L8-3H1Z"],
+ op:["M0 80Q15 80 15 95H38L50 100L62 95H85Q85 80 100 80","M-8-6L-3-2L0-9L3-2L8-6L6 6H-6Z"],
+ nw:["M0 94L25 85L19 96L60 90L52 98L100 80","M-8 8Q-12-6 9-9Q9 9-5 7L4-4Z"],
+ fh:["M0 83L14 94L21 82L36 97L50 91L64 97L79 82L86 94L100 83","M0-10L7 0L0 10L-7 0ZM0-5L-3 0L0 5L3 0Z"],
+ ad:["M0 83Q22 77 48 93T100 85","M-10 7L0-9L10 7H2L0-3L-2 7Z"],
+ sl:["M0 87Q12 78 25 89T50 94T75 89T100 87","M0-10L3-3L10-2L5 3L6 9L0 6L-6 9L-5 3L-10-2L-3-3Z"],
+ vs:["M0 74L15 91L28 85L50 101L72 85L85 91L100 74","M0-10L9-5V5L0 10L-9 5V-5ZM0-5L-4 0L0 5L4 0Z"]
+};
+let packSerial=0;
+function pkH(s,cls=""){
+  const [trim,mark]=jacket[s.k],[a,b]=s.n.split(" "),id="wrap"+(++packSerial);
+  const c=CARDS[s.k+"25"],cover=(artCache[c.k]||(artCache[c.k]=art(c))).replaceAll(`a_${c.k}_`,id+"_");
+  return `<span class="pk ${cls}" style="--c:${s.col}"><svg viewBox="0 0 100 144" preserveAspectRatio="none" role="img" aria-label="${s.n} · ${c.name}">
+    <defs><linearGradient id="${id}" x2="1" y2=".24"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
+    <g transform="translate(0 15)">${cover.replace("<svg ",'<svg width="100" height="84" ')}</g>
+    <path d="${trim}V131H0Z" fill="#111631" stroke="#ffdc8a" stroke-width="1.6"/>
+    <path d="M0 102Q50 113 100 102V130H0Z" fill="${s.col}" opacity=".28"/>
+    <g transform="translate(2 17) scale(.23)">${rat}</g>
+    <g transform="translate(86 29)"><circle r="11.5" fill="#171833" stroke="#ffda77" stroke-width="1.5"/><path d="${mark}" fill="#ffda77" fill-rule="evenodd" transform="scale(.82)"/></g>
+    <g font-family="Bagel Fat One,Arial Black,sans-serif" text-anchor="middle" fill="#fff9df" font-size="16"><text x="50" y="112">${a}</text><text x="50" y="126" fill="#ffdc83">${b}</text></g>
+    <rect y="14" width="100" height="116" fill="url(#${id})"/></svg></span>`}
+
 
 /* ---------- generation ---------- */
 const freshCond=()=>{const x=rnd();return x<.08?10:x<.38?9:x<.75?8:x<.93?7:6};
@@ -1797,8 +1827,8 @@ function shopSVG(cs){const L=S.lvl,u=S.upg,o=[],p=s=>o.push(s),tier=L>=5?2:L>=3?
   if(tier===0)p(`<path d="M70 0v20" stroke="#2c313a" stroke-width="1.2"/><circle cx="70" cy="23" r="10" fill="#fff3b0" opacity=".18"/><circle cx="70" cy="23" r="4.2" fill="#fff5be"/>`);
   else[62,118,246,300].forEach(x=>p(`<path d="M${x} 0v10" stroke="#1e2430" stroke-width="1.6"/><path d="M${x-7} 21l-12 46h38l-12-46z" fill="url(#sh_cone)"/><path d="M${x-9.5} 20q9.5-14 19 0z" fill="${tier===2?"url(#sh_brass)":"#222a38"}"/><ellipse cx="${x}" cy="20.5" rx="7.2" ry="2" fill="#fff6c4"/>`));
   const n=u.sign;
-  if(n===0)p(`<g transform="rotate(-3.5 180 22)"><rect x="140" y="12" width="80" height="22" rx="1" fill="rgba(0,0,0,.18)"/><rect x="140" y="10" width="80" height="22" rx="1" fill="#cca976" stroke="#997748" stroke-width=".8"/><rect x="136" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><rect x="213" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><text x="180" y="25.5" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="12" fill="#3a2714">card shop</text></g>`);
-  else{p(`<rect x="126" y="8" width="108" height="30" rx="6" fill="rgba(0,0,0,.24)"/><rect x="126" y="6" width="108" height="30" rx="6" fill="${n===1?"#784820":"#111c26"}" stroke="${n===1?"#4a280e":"#2b3d52"}" stroke-width="2"/><text x="180" y="28.5" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="20" fill="${n===1?"#fbf2de":"#ffd942"}" ${n>=2?'style="filter:drop-shadow(0 0 3.5px rgba(255,212,46,.85))"':""}>PACK RAT</text>`);
+  if(n===0)p(`<g transform="rotate(-3.5 180 22)"><rect x="140" y="12" width="80" height="22" rx="1" fill="rgba(0,0,0,.18)"/><rect x="140" y="10" width="80" height="22" rx="1" fill="#cca976" stroke="#997748" stroke-width=".8"/><rect x="136" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><rect x="213" y="8" width="11" height="5" fill="#ede7cf" opacity=".88"/><g transform="translate(142 12) scale(.18)">${rat}</g><text x="189" y="25.5" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="12" fill="#3a2714">card shop</text></g>`);
+  else{p(`<rect x="126" y="8" width="108" height="30" rx="6" fill="rgba(0,0,0,.24)"/><rect x="126" y="6" width="108" height="30" rx="6" fill="${n===1?"#784820":"#111c26"}" stroke="${n===1?"#4a280e":"#2b3d52"}" stroke-width="2"/><g transform="translate(129 9) scale(.24)">${rat}</g><text x="192" y="26" textLength="73" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="15" fill="${n===1?"#fbf2de":"#ffd942"}" ${n>=2?'style="filter:drop-shadow(0 0 3.5px rgba(255,212,46,.85))"':""}>PACK RAT</text>`);
     if(n>=3)p(`<path d="M134 42.5h92" stroke="#ff569c" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #ff569c)"/>`);
     if(n>=4)for(let i=0;i<15;i++)p(`<circle cx="${126+i*7.7}" cy="6" r="2.1" fill="#fff5b8" class="blink${i%2?" b2":""}"/><circle cx="${126+i*7.7}" cy="36" r="2.1" fill="#fff5b8" class="blink${i%2?"":" b2"}"/>`)}
   const poster=(k,x)=>`<rect x="${x+1}" y="18.5" width="30" height="27" rx="1.5" fill="rgba(0,0,0,.22)"/><rect x="${x}" y="17" width="30" height="27" rx="1.5" fill="#fff" stroke="#1c2434" stroke-width="1.2"/>`+(artCache[k]||(artCache[k]=art(CARDS[k]))).replaceAll(`a_${k}_`,`p_${k}_`).replace("<svg ",`<svg x="${x+2}" y="19" width="26" height="23" `);
