@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pack Rat Card Shop</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#edf2f7">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d333c">
+<link rel="icon" type="image/png" sizes="192x192" href="art/rat-192.png">
+<link rel="apple-touch-icon" href="art/rat-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pack Rat">
@@ -242,8 +242,8 @@ nav button.ping::after{
   background:
     radial-gradient(120% 85% at 50% 15%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%),
     linear-gradient(168deg,var(--cardbg) 0%,#f2ebd8 100%);
-  color:var(--dark);padding:5.2cqw;
-  display:flex;flex-direction:column;gap:2.4cqw;
+  color:var(--dark);padding:4.5cqw;
+  display:flex;flex-direction:column;gap:1.65cqw;
   font-size:7cqw;overflow:hidden;
   box-shadow:
     0 2.5px 6px rgba(15,23,42,.2),
@@ -256,7 +256,7 @@ nav button.ping::after{
   padding:.8cqw 1.4cqw 0;
 }
 .c-name{
-  font:800 7.4cqw/1.1 var(--body);letter-spacing:-.15cqw;
+  font:800 var(--name)/1.1 var(--body);letter-spacing:-.15cqw;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .c-pow{
@@ -277,7 +277,7 @@ nav button.ping::after{
 .c-art svg{width:100%;height:100%;display:block}
 .c-line{
   font:700 5.2cqw/1.15 var(--body);text-transform:uppercase;letter-spacing:.4cqw;
-  padding:1.2cqw 2cqw;border-radius:2cqw;
+  padding:1.1cqw 2cqw;border-radius:2cqw;
   background:hsl(var(--h) 48% 42% / .12);
   color:hsl(var(--h) 52% 24%);
   text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -438,25 +438,13 @@ nav button.ping::after{
 @keyframes imprint{from{transform:scale(1.5) rotate(-7deg);opacity:0}72%{transform:scale(.92)}}
 /* card back & empty binder slot */
 .back .in{
-  background:
-    radial-gradient(circle at 50% 50%,rgba(59,130,246,.42) 0%,transparent 62%),
-    repeating-conic-gradient(from 0deg at 50% 50%,#14336b 0 15deg,#0d234d 15deg 30deg);
-  box-shadow:
-    0 3px 10px rgba(8,14,32,.42),
-    inset 0 0 0 2cqw #f3c842,
-    inset 0 0 0 4.2cqw #173a7a,
-    inset 0 0 0 5.2cqw rgba(243,200,66,.55);
-  align-items:center;justify-content:center;
+  align-items:center;justify-content:center;gap:4cqw;color:#ffdc89;
+  background:radial-gradient(closest-side,#176d6c44,#081e2ecc),repeating-conic-gradient(#154950 0 8deg,#126160 8deg 16deg);
+  box-shadow:0 6px 16px #04182777,inset 0 0 0 1.6cqw #feda89,inset 0 0 0 4cqw #11313d,inset 0 0 0 4.65cqw #e4a449;
 }
-.back .in svg{width:77%;aspect-ratio:1;filter:drop-shadow(0 2cqw 0 #071733)}
-.back .in span{
-  font:400 12cqw/.92 var(--display);color:#ffe055;text-align:center;
-  transform:rotate(-8deg);
-  text-shadow:0 1.2cqw 0 #0a142c,0 0 4cqw rgba(255,212,46,.35);
-  padding:4cqw 5cqw;border-radius:4cqw;
-  background:rgba(10,20,44,.42);
-  box-shadow:inset 0 0 0 .9cqw rgba(255,224,85,.4);
-}
+.back .in img{width:75%;aspect-ratio:1;border-radius:50%;border:1.5cqw solid #ffdb82;box-shadow:0 0 0 1cqw #563a2e,0 2cqw 6cqw #0009}
+.back .in span{font:400 12cqw/1 var(--display);text-shadow:0 1cqw #142335}
+.back .in i{font:9cqw/1 Georgia,serif}
 .blank .in{
   background:linear-gradient(180deg,#e4ebf4,#dae3ef);
   box-shadow:inset 0 2px 5px rgba(15,24,42,.08),inset 0 0 0 1.5px rgba(19,29,48,.12);
@@ -579,7 +567,7 @@ button.cell:active{transform:scale(.96)}
 
 /* sealed pack */
 .pk{
-  width:74px;flex:none;aspect-ratio:5/7.6;border-radius:7px;position:relative;
+  width:clamp(78px,24vw,110px);flex:none;aspect-ratio:5/7.6;border-radius:7px;position:relative;
   background:
     linear-gradient(102deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.05) 22%,transparent 34%,transparent 58%,rgba(255,255,255,.26) 76%,rgba(255,255,255,.06) 100%),
     radial-gradient(90% 60% at 50% 45%,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 52%,color-mix(in srgb,var(--c) 50%,#090d16) 100%);
@@ -596,9 +584,12 @@ button.cell:active{transform:scale(.96)}
 }
 .pk::before{top:0;border-bottom:1px solid rgba(0,0,0,.2)}
 .pk::after{bottom:0;border-top:1px solid rgba(0,0,0,.2)}
+.painting{position:absolute;display:block;max-width:none;user-select:none;pointer-events:none}
+.cover{position:absolute;inset:9% 0 28%;overflow:hidden}
+.cover svg{display:block;width:100%;height:100%}
 .pk>svg{position:absolute;width:100%;height:100%;inset:0}
 .pk::before,.pk::after{z-index:1}
-.pk.lock{filter:grayscale(.95) brightness(.65);opacity:.85}
+.pk.lock{filter:saturate(.6) brightness(.85)}
 
 /* overlays */
 .ov{position:absolute;inset:0;z-index:20;display:none}
@@ -1779,12 +1770,24 @@ let printSerial=0;
 function printArt(c){
   const svg=artCache[c.k]||(artCache[c.k]=art(c));
   return svg.replaceAll(`a_${c.k}_`,`print${++printSerial}_`)}
+// Source sheets are normalized to 1250 square. Trim a few pixels of ink at each seam.
+const sheetRows={op:[0,249,498,748,973,1250]};
+function painted(c){
+  const k=c.set.k,i=c.no-1,col=i%5,row=Math.floor(i/5);
+  const edges=sheetRows[k]||[0,250,500,750,1000,1250];
+  const x=250*col+5,y=edges[row]+5,w=240,h=edges[row+1]-edges[row]-10;
+  return `<img class="painting" data-card="${c.k}" src="art/${k}.webp" style="width:${125000/w}%;height:${125000/h}%;left:${-100*x/w}%;top:${-100*y/h}%" alt="" draggable="false">`}
+// Retain the original vector illustrations for missing or unsupported image assets.
+document.addEventListener("error",e=>{
+  const img=e.target,k=img.dataset?.card;
+  if(k&&CARDS[k])img.outerHTML=printArt(CARDS[k]);
+},true);
 function numberH(c){
   const no=`${c.set.k.toUpperCase()} ${String(c.no).padStart(2,"0")}/24`;
   return c.r==="X"?`<span class="secret-no"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 0L13 3H17V7L20 10L17 13V17H13L10 20L7 17H3V13L0 10L3 7V3H7ZM10 4L8 8L4 10L8 12L10 16L12 12L16 10L12 8Z"/></svg>${no}</span>`:no}
 
 function cardH(c,it){const w=it&&!it.g?(it.cond<5?" w2":it.cond<7?" w1":""):"";
-  const inner=`<span class="card r-${c.r}${w}" style="--h:${c.el.h}"><span class="in"><span class="c-top"><span class="c-name">${c.name}</span><span class="c-pow">${c.pow}</span></span><span class="c-art">${printArt(c)}</span><span class="c-line">${tx(c.el.n)} · ${RN[c.r]}</span><span class="c-foot"><span>${numberH(c)}</span><span>${RS[c.r]}</span></span></span></span>`;
+  const inner=`<span class="card r-${c.r}${w}" style="--h:${c.el.h};--name:${Math.min(7.1,114/c.name.length)}cqw"><span class="in"><span class="c-top"><span class="c-name">${c.name}</span><span class="c-pow">${c.pow}</span></span><span class="c-art">${painted(c)}</span><span class="c-line">${tx(c.el.n)} · ${RN[c.r]}</span><span class="c-foot"><span>${numberH(c)}</span><span>${RS[c.r]}</span></span></span></span>`;
   return it&&it.g?`<span class="slab" style="display:block"><span class="lab"><span>PRG</span><b>${it.cond}</b></span>${inner}</span>`:inner}
 // The icon's three cards, pink ears and single tooth, simplified for the smallest sign.
 const rat=`<g stroke="#191e30" stroke-width="3" stroke-linejoin="round">
@@ -1795,7 +1798,7 @@ const rat=`<g stroke="#191e30" stroke-width="3" stroke-linejoin="round">
   <rect x="46" y="82" width="8" height="8" rx="2" fill="#fff" stroke-width="1.5"/>
   <g stroke="none"><circle cx="50" cy="70" r="6" fill="#f45379"/><circle cx="38" cy="59" r="5.6"/><circle cx="62" cy="59" r="5.6"/>
   <g fill="#fff"><circle cx="36" cy="57" r="2"/><circle cx="60" cy="57" r="2"/><circle cx="48" cy="68" r="1.6"/></g></g></g>`;
-const backH=`<span class="card back"><span class="in"><svg viewBox="0 0 100 100">${rat}</svg><span>PACK RAT</span></span></span>`;
+const backH=`<span class="card back"><span class="in"><i>✦</i><img src="art/crest.webp" alt=""><span>PACK RAT</span><i>✦</i></span></span>`;
 const itemCap=it=>it.g?"PRG "+it.cond:brkS(it.cond);
 function cellH(it,opt={}){const c=CARDS[it.k];let tg="";
   if(opt.price&&it.st==="case"){const q=it.p/val(it);tg=`<span class="tag${q>1.3?" hot":""}">${fmt(it.p)}</span>`}
@@ -1815,10 +1818,9 @@ const jacket={
 };
 function pkH(s,cls=""){
   const [trim,mark]=jacket[s.k],[a,b]=s.n.split(" "),id="wrap"+(++printSerial);
-  const c=CARDS[s.k+"25"],cover=printArt(c);
-  return `<span class="pk ${cls}" style="--c:${s.col}"><svg viewBox="0 0 100 144" preserveAspectRatio="none" role="img" aria-label="${s.n} · ${c.name}">
+  const c=CARDS[s.k+"25"];
+  return `<span class="pk ${cls}" style="--c:${s.col}"><span class="cover">${painted(c)}</span><svg viewBox="0 0 100 144" preserveAspectRatio="none" role="img" aria-label="${s.n} · ${c.name}">
     <defs><linearGradient id="${id}" x2="1" y2=".24"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
-    <g transform="translate(0 15)">${cover.replace("<svg ",'<svg width="100" height="84" ')}</g>
     <path d="${trim}V131H0Z" fill="#111631" stroke="#ffdc8a" stroke-width="1.6"/>
     <path d="M0 102Q50 113 100 102V130H0Z" fill="${s.col}" opacity=".28"/>
     <g transform="translate(2 17) scale(.23)">${rat}</g>
