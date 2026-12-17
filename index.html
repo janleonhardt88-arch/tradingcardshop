@@ -433,6 +433,29 @@ nav button.ping::after{
 }
 .slab .lab b{color:#ffd452;font-size:10px}
 
+/* Reserve the final slab size during inspection so the card stays still. */
+.inspection{position:relative;width:45%;margin:12px 10px 14px 5px}
+.inspection .lab{font-size:12px}
+.inspection .lab b{font-size:15px}
+.inspection:not(.sealed) .slab{background:none;box-shadow:none}
+.inspection:not(.sealed) .slab::after,.inspection:not(.sealed) .lab{visibility:hidden}
+.lens{
+  position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  width:38px;height:38px;border:4px solid #293247;border-radius:50%;
+  box-shadow:0 0 0 2px var(--brass),0 4px 8px #1c213450,inset 0 2px 6px #fff;
+  background:linear-gradient(135deg,#fff9 15%,#b4eaff33 40%,#fff8 42%,#fff2 49%);
+  transition:left .32s ease-in-out,top .32s ease-in-out;
+}
+.lens::after{
+  content:"";position:absolute;top:104%;left:77%;width:9px;height:23px;border-radius:4px;
+  transform-origin:top;transform:rotate(-35deg);background:linear-gradient(90deg,#17203b,#526485,#17203b);
+  border-top:4px solid var(--brass);
+}
+.sealed .lens{display:none}
+.sealed .slab::after{animation:seal .26s ease-in both;border:2px solid #e6f4ff}
+.sealed .lab{animation:imprint .23s .26s ease-out both}
+@keyframes seal{from{transform:translateY(-22%) scale(1.22);opacity:0}82%{transform:scale(.97)}}
+@keyframes imprint{from{transform:scale(1.5) rotate(-7deg);opacity:0}72%{transform:scale(.92)}}
 /* card back & empty binder slot */
 .back .in{
   background:
@@ -1265,25 +1288,44 @@ function gainXp(n){S.xp+=n;while(S.xp>=lvlNeed(S.lvl)){S.xp-=lvlNeed(S.lvl);S.lv
 function toast(t){const d=document.createElement("div");d.textContent=t;$("#toast").append(d);setTimeout(()=>d.remove(),2600)}
 
 /* ---------- sound ---------- */
-let AC;
-function tone(f,d,ty="triangle",v=.12,at=0){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+let AC,musicBus;
+function tone(f,d,ty="triangle",v=.12,at=0,out=AC.destination){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
+// Short filtered noise bursts for paper friction and hard contacts.
+function foley(from,to,len,volume,delay=0,attack=.002){
+  const t=AC.currentTime+delay,b=AC.createBuffer(1,Math.ceil(AC.sampleRate*len),AC.sampleRate),data=b.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),env=AC.createGain();
+  src.buffer=b;filter.type="bandpass";filter.Q.value=.85;
+  filter.frequency.setValueAtTime(from,t);filter.frequency.exponentialRampToValueAtTime(to,t+len);
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(volume,t+attack);
+  env.gain.exponentialRampToValueAtTime(.001,t+len);
+  src.connect(filter).connect(env).connect(AC.destination);src.start(t)}
+function duckMusic(){
+  if(!musicBus||!S.music||S.mute)return;
+  const gain=musicBus.gain,t=AC.currentTime,level=gain.value;
+  gain.cancelScheduledValues(t);gain.setValueAtTime(level,t);
+  gain.linearRampToValueAtTime(.18,t+.1);gain.setValueAtTime(.18,t+.88);
+  gain.linearRampToValueAtTime(1,t+1.55)}
 function snd(k){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
   if(k==="tear"){const n=AC.sampleRate*.35,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5)*(i%900<500?1:.3);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type="highpass";f.frequency.value=1800;g.gain.value=.3;s.buffer=b;s.connect(f).connect(g).connect(AC.destination);s.start()}
-  else if(k==="flip")tone(520,.07,"square",.05);
+  else if(k==="flip"){foley(950,5200,.19,.24,0,.052);foley(4200,1700,.09,.11,.08,.012)}
+  else if(k==="snap"){foley(3700,1800,.035,.36);foley(2800,1400,.044,.26,.026);tone(740,.032,"sine",.07,.025)}
   else if(k==="rare"){tone(660,.12);tone(880,.18,"triangle",.12,.08)}
   else if(k==="holo")[523,659,784,1047].forEach((f,i)=>tone(f,.25,"triangle",.13,i*.08));
   else if(k==="secret")[523,659,784,1047,1319,1568].forEach((f,i)=>{tone(f,.4,"triangle",.14,i*.09);tone(f*2,.3,"sine",.05,i*.09)});
   else if(k==="ultra")[392,523,659,784,1047,1319,1568,2093].forEach((f,i)=>{tone(f,.5,"triangle",.15,i*.1);tone(f*1.5,.4,"sine",.06,i*.1);tone(f/2,.5,"sine",.08,i*.1)});
-  else if(k==="cash"){tone(1240,.06,"square",.05);tone(1660,.12,"square",.05,.06)}
+  else if(k==="cash"){foley(1300,360,.11,.45);tone(134,.11,"sine",.19);
+    foley(2200,800,.075,.28,.065);tone(205,.075,"triangle",.1,.065)}
   else if(k==="no")tone(180,.15,"sawtooth",.05);
   else if(k==="tick")tone(900,.04,"square",.04);
-  else if(k==="drum")[0,.24,.46,.66,.84,1,1.13,1.24,1.33,1.4,1.46,1.51].forEach((t,i)=>{tone(110+i*14,.09,"sine",.2,t);tone(300+i*45,.04,"square",.035,t)});
+  else if(k==="drum"){tone(95,.14,"sine",.16);tone(124,.11,"sine",.11,.16)}
  }catch(e){}}
 let mNext=0,mStep=0;
 function musicTick(){if(!AC||!S||S.mute||!S.music||AC.state!=="running")return;if(mNext<AC.currentTime)mNext=AC.currentTime+.05;
+  if(!musicBus){musicBus=AC.createGain();musicBus.connect(AC.destination)}
   const prog=[[220,262,330],[175,220,262],[262,330,392],[196,247,294]];
   while(mNext<AC.currentTime+.35){const ch=prog[Math.floor(mStep/8)%4],n=mStep%8,at=mNext-AC.currentTime;
-    tone(ch[[0,1,2,1,0,2,1,2][n]]*2,.24,"triangle",.022,at);if(n%4===0)tone(ch[0]/2,.55,"sine",.05,at);if(n===6&&mStep%16>8)tone(ch[2]*4,.35,"sine",.012,at);mStep++;mNext+=.3}}
+    tone(ch[[0,1,2,1,0,2,1,2][n]]*2,.24,"triangle",.022,at,musicBus);if(n%4===0)tone(ch[0]/2,.55,"sine",.05,at,musicBus);if(n===6&&mStep%16>8)tone(ch[2]*4,.35,"sine",.012,at,musicBus);mStep++;mNext+=.3}}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- card rendering ---------- */
@@ -2101,11 +2143,19 @@ A.price=d=>{const it=S.inv.find(i=>i.id==d.id);it.p=priceRound(d.m?val(it)*d.m:i
 A.grade=async d=>{const it=S.inv.find(i=>i.id==d.id);if(!it||it.g||S.grades<1||S.cash<10)return;
   if(it.fake){money(-10);S.grades--;S.inv=S.inv.filter(i=>i!==it);st("fake");snd("no");save();return sheet(`<h2>${tr`Counterfeit`}</h2><p class="sub">${tr`Under the loupe the print pattern is wrong. This ${CARDS[it.k].name} is a fake and goes in the bin. At least you caught it before a customer did.`}</p><button class="btn" data-a="close">${tr`Lesson learned`}</button>`)}money(-10);S.grades--;it.g=1;const was=it.p?it.p/ (CARDS[it.k].base*(S.mkt[it.k]||1)*rawF(it.cond)):0;save();
   const c=CARDS[it.k],sub=[0,0,0,0].map(()=>Math.min(10,it.cond+(rnd()<.45?1:0)));sub[Math.floor(rnd(4))]=it.cond;
-  const box=$("#sheet .box");box.innerHTML=`<h2>${tr`Under the loupe`}</h2><div class="row" style="align-items:flex-start"><div style="width:42%">${cardH(c,{cond:it.cond})}</div><div class="grow" id="gr"></div></div><div id="gres"></div>`;
+  const box=$("#sheet .box");box.innerHTML=`<h2>${tr`Under the loupe`}</h2><div class="row" style="align-items:flex-start"><div class="inspection">${cardH(c,it)}<i class="lens" style="--x:12%;--y:23%"></i></div><div class="grow" id="gr"></div></div><div id="gres"></div>`;
   const L=["Centering","Corners","Edges","Surface"].map(tx);
-  for(let i=0;i<4;i++){await sleep(520);snd("tick");const g=$("#gr");if(!g)return;g.insertAdjacentHTML("beforeend",`<div class="kv"><span>${L[i]}</span><b class="num">${sub[i]}</b></div>`)}
-  await sleep(750);if(!$("#gres"))return;const v=val(it);if(it.st==="case")it.p=priceRound(v*(was||1.1));save();
-  snd(it.cond===10?"secret":it.cond>=9?"holo":it.cond>=7?"rare":"no");if(it.cond===10){buzz([40,40,120]);gainXp(10);st("ten");save()}
+  const stage=box.querySelector(".inspection"),lens=stage.querySelector(".lens"),g=$("#gr");
+  for(let i=0;i<4;i++){
+    lens.style.setProperty("--x",i===1||i===2?"88%":"12%");
+    lens.style.setProperty("--y",i<2?"23%":"91%");
+    await sleep(520);if($("#gr")!==g)return;
+    snd("flip");g.insertAdjacentHTML("beforeend",`<div class="kv"><span>${L[i]}</span><b class="num">${sub[i]}</b></div>`)}
+  stage.classList.add("sealed");await sleep(210);if($("#gr")!==g)return;
+  snd("snap");if(it.cond>=9)duckMusic();
+  await sleep(540);if($("#gr")!==g)return;
+  const v=val(it);if(it.st==="case")it.p=priceRound(v*(was||1.1));save();
+  if(it.cond>=9)snd(it.cond===10?"secret":"holo");if(it.cond===10){buzz([40,40,120]);gainXp(10);st("ten");save()}
   $("#gres").innerHTML=`<div class="panel" style="align-items:center;text-align:center"><div style="font:400 54px/1 var(--display);color:${it.cond>=9?"var(--sticker)":it.cond>=7?"var(--paper)":"var(--bad)"}">${it.cond}</div><b>${GN[it.cond]}</b><div class="sub">${tr`Slabbed and worth <b class="num">${fmt(v)}</b> now.`}</div></div><button class="btn" data-a="item" data-id="${it.id}" style="width:100%;margin-top:12px">${tr`Nice`}</button>`};
 function openItem(id){const it=S.inv.find(i=>i.id===id);if(!it)return A.close();const c=CARDS[it.k],v=val(it),same=S.inv.filter(i=>i.k===it.k).length,m=S.mkt[it.k]||1;
   let h=`<button class="x" data-a="close" aria-label="Close">✕</button><div class="row" style="align-items:flex-start"><div style="width:44%;flex:none">${cardH(c,it)}</div><div class="grow" style="display:flex;flex-direction:column;gap:6px"><h2>${c.name}</h2><div class="sub">${c.set.n} · ${RN[c.r]} · ${tx(c.el.n)}</div>
