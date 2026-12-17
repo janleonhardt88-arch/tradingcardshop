@@ -314,7 +314,7 @@ nav button.ping::after{
     inset 0 0 0 2.1cqw hsl(var(--h) 72% 44%),
     inset 0 0 0 3.3cqw rgba(255,255,255,.85);
 }
-.r-H .in::after,.r-S .in::after,.r-X .in::after{
+.r-H .in::after,.r-S .in::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(118deg,
     transparent 12%,
@@ -351,46 +351,26 @@ nav button.ping::after{
     transparent 84%);
 }
 .r-X .in{
-  border:2.4cqw solid transparent;padding:2.9cqw;
+  border:2.4cqw solid transparent;padding:2.9cqw;color:#fff;
   background:
-    radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.22),transparent 60%) padding-box,
-    linear-gradient(115deg,#ff2d6f,#ff8a1f,#ffe22e,#3fe66a,#22d3ee,#4f6bff,#b44dff,#ff2dc0,#ff2d6f,#ff8a1f,#ffe22e,#3fe66a,#22d3ee,#4f6bff,#b44dff,#ff2dc0,#ff2d6f) padding-box,
-    linear-gradient(295deg,#fff,#ffe066,#4cf6e2,#fff,#d96bff,#ff5ac8,#fff) border-box;
-  background-size:100% 100%,400% 400%,300% 300%;
-  animation:prism 4s linear infinite alternate;
-  color:#fff;
-  box-shadow:
-    0 5px 16px rgba(130,86,255,.48),
-    0 0 8px rgba(76,246,226,.3),
-    0 1px 0 #000,
-    inset 0 0 0 1cqw rgba(255,255,255,.52),
-    inset 0 0 0 2cqw rgba(154,116,255,.32);
+    linear-gradient(155deg,#202841,#0c1022 42%,#1d1531) padding-box,
+    linear-gradient(130deg,#fff3b1,#66ecde 21%,#fafcff 28%,#aa79ee 45%,#ffb6bd 60%,#ffe793 70%,#6ce0e9 85%,#eed6ff) border-box;
+  box-shadow:0 3px 9px #0e102b60,inset 0 0 0 .65cqw #060816,inset 0 0 0 1.05cqw #fff6;
 }
-.r-X .c-name{color:#fff;text-shadow:0 0 1.2cqw #1a0b33,0 .6cqw 0 #1a0b33,.6cqw 0 0 #1a0b33,-.6cqw 0 0 #1a0b33,0 -.6cqw 0 #1a0b33}
 .r-X .c-pow{
   background:linear-gradient(135deg,#fff4a8 0%,#7df8eb 52%,#e4a8ff 100%);
   color:#140d28;
   box-shadow:inset 0 .6cqw 0 rgba(255,255,255,.72),0 0 2.6cqw rgba(125,248,235,.45);
 }
-.r-X .c-art{box-shadow:0 0 0 1cqw #ffe680,0 0 0 1.9cqw rgba(128,108,255,.62),0 1.2cqw 3.5cqw rgba(0,0,0,.62)}
-.r-X .c-line{
-  background:rgba(20,10,44,.78);
-  color:#fff;
-  box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.24);
+.r-X .c-art{box-shadow:0 0 0 .55cqw #e7d594,0 1cqw 2cqw #0009}
+.r-X .c-line{background:#ffffff12;color:#d4ecff}
+.r-X .c-foot{color:#ffdc84;opacity:1}
+.pc.up .r-X .c-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 33%,#affffe4a 44%,#fff9 49%,#fff2 53%,transparent 62%);
+  animation:glint .68s .48s ease-in-out both;
 }
-.r-X .c-foot{color:#fff;opacity:1;text-shadow:0 0 1cqw #1a0b33,0 .4cqw 0 #1a0b33,.4cqw 0 0 #1a0b33,-.4cqw 0 0 #1a0b33}
-.r-X .in::after{
-  background:linear-gradient(118deg,
-    transparent 8%,
-    rgba(255,82,205,.24) 24%,
-    rgba(72,250,235,.26) 40%,
-    rgba(255,238,110,.26) 54%,
-    rgba(160,120,255,.24) 68%,
-    rgba(255,255,255,.22) 78%,
-    transparent 90%);
-  animation-duration:2.3s;
-}
-@keyframes prism{0%{background-position:0 0,0% 0%,0% 50%}100%{background-position:0 0,100% 100%,100% 50%}}
+@keyframes glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes holo{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 
 /* condition wear overlays */
@@ -674,13 +654,9 @@ button.cell:active{transform:scale(.96)}
   background:#1a2b57;color:#fff;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34);
 }
-#rip.flash::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 45%,#fff,rgba(255,212,46,.65) 38%,transparent 70%);
-  animation:flash .8s ease-out forwards;pointer-events:none;z-index:6;
-}
-@keyframes flash{from{opacity:1}to{opacity:0}}
-.stage{width:min(62vw,252px);aspect-ratio:5/7.2;position:relative;z-index:1}
+#rip.hitX{background:radial-gradient(ellipse at 50% 42%,#282845,#090d1f 72%)}
+#rip.hitX .hint{color:#e4ddfa}
+.stage{width:min(62vw,252px,49dvh);aspect-ratio:5/7.2;flex:none;position:relative;z-index:1}
 .bigpk{position:absolute;inset:0;width:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
 .bigpk .pk{width:100%;height:100%;aspect-ratio:auto;border-radius:12px}
 .bigpk .lid{
@@ -697,62 +673,32 @@ button.cell:active{transform:scale(.96)}
 .bigpk.torn .lid{transition:transform .5s cubic-bezier(.3,.8,.4,1),opacity .5s;transform:translate(72%,-165%) rotate(40deg);opacity:0}
 .bigpk.torn .pk{transition:transform .5s .35s ease-in,opacity .4s .45s;transform:translateY(62%) scale(.94);opacity:0}
 .pc{position:absolute;inset:0;perspective:1000px;transition:transform .45s cubic-bezier(.4,0,.6,1),opacity .45s}
-.pc .fl{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.25,1.25,.45,1)}
-.pc.slow .fl{transition-duration:.92s}
+.pc .fl{position:absolute;inset:0;transform-style:preserve-3d}
 .pc .f,.pc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pc .f{transform:rotateY(180deg)}
-.pc.up .fl{transform:rotateY(180deg)}
+.pc.up .fl{animation:land .38s ease-in-out both}
+.pc.up.big .fl{animation-duration:.56s}
+@keyframes land{
+  0%{transform:rotateY(0)}
+  38%{transform:translateY(-3%) rotateY(86deg)}
+  49%{transform:translateY(-3%) rotateY(93deg)}
+  78%{transform:translateY(1.3%) rotateY(182deg)}
+  90%{transform:translateY(-.65%) rotateY(180deg)}
+  100%{transform:rotateY(180deg)}
+}
 .pc.gone{transform:translateX(-152%) rotate(-22deg);opacity:0}
-.rays{
-  position:absolute;left:50%;top:44%;width:160vmax;height:160vmax;margin:-80vmax;
-  background:repeating-conic-gradient(from 0deg,var(--rc,rgba(255,255,255,.12)) 0 8deg,transparent 8deg 18deg);
-  border-radius:50%;animation:spin 16s linear infinite;opacity:0;
-  transition:opacity .7s;pointer-events:none;
-  -webkit-mask:radial-gradient(circle,#000 0,transparent 44%);
-  mask:radial-gradient(circle,#000 0,transparent 44%);
-}
-#rip.last .rays{opacity:1}
-#rip.hitR .rays{--rc:rgba(165,205,255,.28)}
-#rip.hitH .rays{--rc:rgba(90,255,225,.48);animation-duration:5s}
-#rip.hitS .rays{--rc:rgba(255,214,64,.72);animation-duration:2.5s}
-#rip.hitX .rays{
-  background:repeating-conic-gradient(from 0deg,
-    rgba(255,90,200,.72) 0 6deg,transparent 6deg 12deg,
-    rgba(76,246,226,.74) 12deg 18deg,transparent 18deg 24deg,
-    rgba(255,224,96,.76) 24deg 30deg,transparent 30deg 36deg,
-    rgba(162,120,255,.72) 36deg 42deg,transparent 42deg 48deg);
-  animation-duration:1.7s;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-#rip.last .pc:not(.up):not(.gone):not(.charge){animation:breathe .85s ease-in-out infinite alternate}
-#rip.last .pc:not(.up) .b{box-shadow:0 0 30px 6px rgba(140,195,255,.42);border-radius:16px}
-@keyframes breathe{to{transform:scale(1.055)}}
-.pc.charge{animation:charge 1.55s cubic-bezier(.5,0,.9,.6) forwards}
-.pc.charge .b{animation:teaseW .2s ease-in-out infinite alternate;border-radius:16px}
-@keyframes teaseW{from{box-shadow:0 0 12px 3px rgba(255,255,255,.35)}to{box-shadow:0 0 46px 16px rgba(255,224,102,.95)}}
-@keyframes charge{0%{transform:scale(1)}12%{transform:scale(1.03) rotate(-1.5deg)}24%{transform:scale(1.05) rotate(1.5deg)}36%{transform:scale(1.07) rotate(-2.5deg)}48%{transform:scale(1.09) rotate(2.5deg)}58%{transform:scale(1.11) rotate(-3.5deg)}68%{transform:scale(1.12) rotate(3.5deg)}76%{transform:scale(1.14) rotate(-4.5deg)}84%{transform:scale(1.15) rotate(4.5deg)}90%{transform:scale(1.16) rotate(-5deg)}95%{transform:scale(1.17) rotate(5deg)}100%{transform:scale(1.18) rotate(0)}}
-.pc.big:not(.gone){transform:scale(1.1);filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
-.stamp{
-  position:absolute;top:8.5%;left:0;right:0;text-align:center;
-  font:400 32px/1 var(--display);color:#fff;z-index:8;pointer-events:none;
-  animation:stamp .45s cubic-bezier(.2,1.75,.4,1) both;
-  text-shadow:0 4px 0 #0a1228,0 0 22px rgba(255,255,255,.35);
-}
-.stamp.sH{font-size:52px;color:#7fffe8;text-shadow:0 4px 0 #0a2830,0 0 26px rgba(90,255,225,.6)}
-.stamp.sS{font-size:42px;color:#ffd94a;text-shadow:0 4px 0 #4a3000,0 0 28px rgba(255,212,46,.7)}
-.stamp.sX{
-  font-size:44px;color:#fff9d4;
-  text-shadow:0 4px 0 #26104c,0 0 14px rgba(100,250,235,.95),0 0 30px rgba(255,96,204,.85);
-}
-@keyframes stamp{from{transform:scale(3.4) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(-4deg);opacity:1}}
+.pc.charge .b{animation:lift var(--hold) ease-in-out both}
+@keyframes lift{50%{transform:translateY(-3%) scale(1.04);filter:drop-shadow(0 6px 12px #fff3ac66)}}
+.pc.big:not(.gone){transform:scale(1.045)}
+#rip.hitH .hint{color:#95ffed}
+#rip.hitS .hint{color:#ffe49e}
 .cf{
-  position:absolute;left:50%;top:44%;width:9px;height:14px;border-radius:2px;
-  z-index:7;pointer-events:none;
-  animation:cf 1.5s cubic-bezier(.1,.7,.3,1) both;
+  position:absolute;left:50%;top:44%;width:5px;height:9px;border-radius:2px;
+  pointer-events:none;animation:confetti .85s ease-out both;
 }
-@keyframes cf{from{transform:none;opacity:1}80%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes confetti{from{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(235deg);opacity:0}}
 
-/* shop scene */
+/* shop scene *//* shop scene */
 #scene{
   margin:8px 16px 2px;border-radius:16px;overflow:hidden;position:relative;
   border:3px solid #fff;display:none;flex:none;
@@ -782,7 +728,7 @@ button.cell:active{transform:scale(.96)}
 .bub.bad::after{border-top-color:var(--bad)}
 .blink{animation:blink 1s steps(1) infinite}.blink.b2{animation-delay:.5s}
 @keyframes blink{50%{opacity:.22}}
-.pile{position:absolute;inset:0;animation:rise .35s both}
+.pile{position:absolute;inset:0;width:100%;height:100%;animation:rise .35s both}
 .hint{font:700 14px/1.4 var(--body);color:var(--mute);text-align:center;min-height:36px}
 .hint b{color:var(--sticker)}
 .x5{
@@ -983,7 +929,7 @@ const DE={
  "Buy 1":"1 kaufen","Box of 10 · {}":"10er-Box · {0}","Rip a pack":"Pack öffnen","Rip 5":"5 öffnen",
  "On the counter for sale":"Liegt zum Verkauf aus","Held back from customers":"Für Kunden zurückgehalten",
  /* stock */
- "Close":"Schließen","Previous card":"Vorige Karte","Next card":"Nächste Karte","Found":"Gefunden",
+ "Close":"Schließen","Previous card":"Vorige Karte","Next card":"Nächste Karte","Flip next card":"Nächste Karte umdrehen","Found":"Gefunden",
  "Singles":"Einzelkarten","Case":"Vitrine","Back":"Lager","Auction":"Auktion",
  "Customers only buy singles from the case. An orange sticker means you're 30% or more over market.":"Kunden kaufen Einzelkarten nur aus der Vitrine. Ein oranges Preisschild heißt: Du liegst 30% oder mehr über Marktwert.",
  "The case is empty.":"Die Vitrine ist leer.","Move cards in from the backroom, or let the shop pick your best ones.":"Hol Karten aus dem Lager, oder lass den Laden deine besten aussuchen.",
@@ -1030,7 +976,6 @@ const DE={
  "Huge haul!":"Riesenfang!","Huge pack!":"Riesenpack!","Solid haul":"Solider Fang","Solid pack":"Solides Pack","Bulk city":"Nur Bulk",
  "+ {} more cards worth {}":"+ {0} weitere Karten im Wert von {1}"," · {} new":" · {0} neu","{} packs, total":"{0} Packs, gesamt","Pack value":"Pack-Wert",
  "Cards are in the backroom.":"Die Karten liegen im Lager.","Rip {} more ({})":"Noch {0} öffnen ({1})","Rip another ({})":"Noch eins öffnen ({0})","Done":"Fertig",
- "<b>Last one. Your best pull.</b>":"<b>Die letzte. Dein bester Zug.</b>","<b>Last card. The rare slot.</b>":"<b>Letzte Karte. Der Rare-Slot.</b>","Tap when you dare…":"Tippe, wenn du dich traust…",
  /* business day */
  "Your clerk: {}.":"Dein Verkäufer: {0}.","Empty?":"Leer?","looks at the empty case and leaves.":"schaut in die leere Vitrine und geht.",
  "It's fake!":"Die ist falsch!","holds <b>{}</b> up to the light. <b>\"This is a counterfeit.\"</b> It goes in the bin and word gets around.":"hält <b>{0}</b> gegen das Licht. <b>\"Das ist eine Fälschung.\"</b> Die Karte wandert in den Müll, und das spricht sich herum.",
@@ -2224,35 +2169,50 @@ A.ripx=()=>{rip=null;$("#rip").classList.remove("on");render(1)};
 function renderRip(){const el=$("#rip"),s=SETBY[rip.s];el.className="ov on";
   let h=`<button class="x" data-a="ripx" aria-label="Close">✕</button>`;
   if(rip.stage==="sealed")h+=`<div class="stage"><button class="bigpk" data-a="tear" style="--c:${s.col}"><span class="lid"></span>${pkH(s)}${rip.n>1?`<span class="x5">×${rip.n}</span>`:""}</button></div><div class="hint"><b>${rip.n>1?tr`Tap to tear open all ${rip.n}`:tr`Tap the pack to tear it open`}</b><br>${tr`${S.packs[rip.s]} ${s.n} left`}</div>`;
-  else if(rip.stage==="cards")h+=`<div class="rays"></div><div class="stage"><button class="pile" data-a="flip" aria-label="Flip next card">${rip.cards.map(([it],i)=>`<span class="pc${i===4?" slow":""}" style="z-index:${9-i};translate:${i*1.5}px ${-i*2}px"><span class="fl"><span class="b">${backH}</span><span class="f">${cardH(CARDS[it.k],it)}</span></span></span>`).join("")}</button></div><div class="hint" id="rh">${rip.n>5?tr`${rip.rest.length} cards sorted away.<br><b>Tap to flip your 5 best pulls</b>`:rip.n>1?tr`${rip.rest.length} commons and uncommons sorted away.<br><b>Tap to flip your ${rip.n} rare slots</b>`:tr`<b>Tap to flip</b>`}</div>`;
+  else if(rip.stage==="cards")h+=`<div class="stage"><button class="pile" data-a="flip" aria-label="${tx("Flip next card")}">${rip.cards.map(([it],i)=>`<span class="pc" style="z-index:${9-i};translate:${i*1.5}px ${-i*2}px"><span class="fl"><span class="b">${backH}</span><span class="f">${cardH(CARDS[it.k],it)}</span></span></span>`).join("")}</button></div><div class="hint" id="rh">${rip.n>5?tr`${rip.rest.length} cards sorted away.<br><b>Tap to flip your 5 best pulls</b>`:rip.n>1?tr`${rip.rest.length} commons and uncommons sorted away.<br><b>Tap to flip your ${rip.n} rare slots</b>`:tr`<b>Tap to flip</b>`}</div>`;
   else{const m=rip.n>1,rest=rip.rest||[],rv=rest.reduce((a,[i])=>a+val(i),0),tv=rip.cards.reduce((a,[i])=>a+val(i),0)+rv,pc=(s.cost||60)*rip.n,nn=rest.filter(x=>x[1]).length;if(!m)S.best=Math.max(S.best||0,tv);
     h+=`<h2>${tv>pc*4?(m?tr`Huge haul!`:tr`Huge pack!`):tv>pc*1.5?(m?tr`Solid haul`:tr`Solid pack`):tr`Bulk city`}</h2><div class="sumrow">${rip.cards.map(([i,n])=>`<div class="cell">${n?`<span class="new">${tr`NEW`}</span>`:""}${cardH(CARDS[i.k],i)}<span class="cap">${fmt(val(i))}</span></div>`).join("")}</div>
     <div class="hint">${m?tr`+ ${rest.length} more cards worth ${fmt(rv)}`+(nn?tr` · ${nn} new`:"")+"<br>"+tr`${rip.n} packs, total`:tr`Pack value`} <span class="tag ${tv>pc?"hot":""}" style="font-size:15px">${fmt(tv)}</span><br>${tr`Cards are in the backroom.`}</div>
     <div class="row" style="width:100%">${m&&S.packs[rip.s]>=rip.n?`<button class="btn hot grow" data-a="rip" data-s="${rip.s}" data-n="${rip.n}">${tr`Rip ${rip.n} more (${S.packs[rip.s]})`}</button>`:`<button class="btn hot grow" data-a="rip" data-s="${rip.s}" ${S.packs[rip.s]?"":"disabled"}>${tr`Rip another (${S.packs[rip.s]})`}</button>`}<button class="btn ghost" data-a="ripx">${tr`Done`}</button></div>`}
   el.innerHTML=h}
 A.tear=()=>{if(!rip||rip.stage!=="sealed")return;rip.stage="tearing";S.packs[rip.s]-=rip.n;if(rip.n>1){const ps=Array.from({length:rip.n},()=>rollPack(rip.s)),o="CURHSX";rip.rest=ps.flatMap(p=>p.slice(0,4));rip.cards=ps.map(p=>p[4]).sort((a,b)=>o.indexOf(CARDS[a[0].k].r)-o.indexOf(CARDS[b[0].k].r)||val(a[0])-val(b[0]));if(rip.cards.length>5){const low=rip.cards.slice(0,-5);low.forEach(([it])=>{const r=CARDS[it.k].r;if("HSX".includes(r)){gainXp(r==="X"?40:r==="S"?12:3);st(r==="X"?"ultra":r==="S"?"secret":"holo")}});rip.rest.push(...low);rip.cards=rip.cards.slice(-5)}}else rip.cards=rollPack(rip.s);rip.i=-1;save();
-  const p=$("#rip .bigpk");p.classList.add("shake");snd("tear");buzz(30);
-  setTimeout(()=>p.classList.add("torn"),380);setTimeout(()=>{if(rip&&rip.stage==="tearing"){rip.stage="cards";renderRip()}},1300)};
-function reveal(i,els,hint){const R=$("#rip"),[it,isNew]=rip.cards[i],c=CARDS[it.k];rip.i=i;els[i].classList.add("up");
-  hint.innerHTML=`${c.name} · ${RN[c.r]} · <b>${fmt(val(it))}</b>${isNew?" · "+tr`NEW`:""}`;
-  const big="HSX".includes(c.r);
-  if(i===4){R.classList.add("hit"+c.r);els[4].classList.add("big");
-    setTimeout(()=>{if(!rip)return;R.insertAdjacentHTML("beforeend",`<div class="stamp s${c.r}">${c.r==="X"?"ULTRA RARE!!!":c.r==="S"?"SECRET RARE!!":c.r==="H"?"HOLO!":"Rare"}</div>`);
-      if(big){R.classList.add("flash");const n=c.r==="X"?140:c.r==="S"?70:30,cols=c.r==="S"?["#ffd42e","#fff3b0","#ff5a1f","#fff"]:["#ff4fa8","#3fffe0","#ffe94a","#fff","#8a7bff"];let h="";
-        for(let k=0;k<n;k++){const a=rnd(6.283),d=rnd(90,340);h+=`<i class="cf" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-60).toFixed(0)}px;--r:${rnd(-720,720).toFixed(0)}deg;background:${pick(cols)};animation-delay:${rnd(.15).toFixed(2)}s"></i>`}
-        R.insertAdjacentHTML("beforeend",h);buzz([30,40,30,40,200])}
-      snd(c.r==="X"?"ultra":c.r==="S"?"secret":c.r==="H"?"holo":"rare")},450)}
-  else if(big){setTimeout(()=>{snd(c.r==="X"?"ultra":c.r==="S"?"secret":"holo");$("#rip").classList.add("flash")},150)}
-  else snd(c.r==="R"?"rare":"flip");
-  if(big){gainXp(c.r==="X"?40:c.r==="S"?12:3);st(c.r==="X"?"ultra":c.r==="S"?"secret":"holo");save()}}
-A.flip=()=>{if(!rip||rip.stage!=="cards")return;const R=$("#rip"),els=[...document.querySelectorAll("#rip .pc")],hint=$("#rh");
-  if(rip.i>=4){els[4].classList.add("gone");rip.stage="wait";return setTimeout(()=>{if(rip){rip.stage="done";renderRip()}},350)}
-  if(rip.i>=0)els[rip.i].classList.add("gone");
-  if(rip.i===3){
-    if(!rip.teased){rip.teased=1;R.classList.add("last");hint.innerHTML=(rip.n>1?tr`<b>Last one. Your best pull.</b>`:tr`<b>Last card. The rare slot.</b>`)+"<br>"+tr`Tap when you dare…`;snd("tick");return}
-    rip.stage="charge";els[4].classList.add("charge");hint.innerHTML="<b>…</b>";snd("drum");buzz([20,160,20,130,20,100,20,70,20,50,20,30,20,20,20]);
-    return setTimeout(()=>{if(!rip)return;rip.stage="cards";els[4].classList.remove("charge");reveal(4,els,hint)},1550)}
-  reveal(rip.i+1,els,hint)};
+  const pack=rip,p=$("#rip .bigpk");p.classList.add("shake");snd("tear");buzz(30);
+  setTimeout(()=>p.classList.add("torn"),380);setTimeout(()=>{if(rip===pack&&rip.stage==="tearing"){rip.stage="cards";renderRip()}},1300)};
+function celebrate(rarity){
+  // A short scatter behind the card. Ultra rares have their own single glint.
+  const R=$("#rip"),gold=rarity==="S";
+  for(let k=0;k<(gold?16:10);k++){
+    const dot=document.createElement("i");
+    dot.className="cf";dot.style.cssText=`--x:${(k%2?1:-1)*rnd(128,235)}px;--y:${rnd(-240,220)}px;background:${gold?"#ffe086":"#9dfff2"}`;
+    dot.onanimationend=()=>dot.remove();R.append(dot)}}
+A.flip=async()=>{
+  if(!rip||rip.stage!=="cards")return;
+  const pack=rip,R=$("#rip"),els=document.querySelectorAll("#rip .pc"),hint=$("#rh");
+  if(pack.i>=0)els[pack.i].classList.add("gone");
+  R.classList.remove("hitH","hitS","hitX");
+  if(pack.i===4){
+    pack.stage="wait";await sleep(350);if(rip!==pack)return;
+    pack.stage="done";renderRip();return}
+  const i=++pack.i,el=els[i],[it,isNew]=pack.cards[i],c=CARDS[it.k];
+  const hold={H:220,S:360,X:480}[c.r],big=!!hold;
+  pack.stage="flipping";
+  hint.textContent="…";
+  if(big){
+    duckMusic();snd("drum");buzz(24);
+    el.style.setProperty("--hold",hold+"ms");el.classList.add("charge");
+    await sleep(hold);if(rip!==pack)return;
+    el.classList.remove("charge");el.classList.add("big");R.classList.add("hit"+c.r);
+    gainXp(c.r==="X"?40:c.r==="S"?12:3);st(c.r==="X"?"ultra":c.r==="S"?"secret":"holo");save()}
+  el.classList.add("up");snd("flip");
+  await sleep(big?270:180);if(rip!==pack)return;
+  hint.innerHTML=`${c.name} · ${RN[c.r]} · <b class="num">${fmt(val(it))}</b>${isNew?" · "+tr`NEW`:""}`;
+  if(big){
+    if(c.r!=="X")celebrate(c.r);
+    buzz(c.r==="X"?[30,50,100]:40);
+    snd(c.r==="X"?"ultra":c.r==="S"?"secret":"holo")}
+  else if(c.r==="R")snd("rare");
+  await sleep(big?290:200);if(rip===pack)pack.stage="cards"};
+
 
 /* ---------- the business day ---------- */
 const wages=()=>Object.keys(STAFF).reduce((a,k)=>a+(S.staff[k]?STAFF[k].w:0),0);
