@@ -184,7 +184,7 @@ main>.panel:has(h2,h3,.pk),#sheet .panel{
 .btn.ghost.sm{box-shadow:inset 0 0 0 1.5px rgba(19,29,48,.16),0 1.5px 0 rgba(19,29,48,.07)}
 .row .btn.sm.grow{padding:8px 4px;font-size:11.5px;line-height:1.15;align-self:stretch;display:flex;align-items:center;justify-content:center}
 #sheet .panel .row{gap:6px}
-.btn[disabled]{opacity:.4;pointer-events:none;filter:saturate(.4)}
+.btn[disabled]{pointer-events:none}
 
 /* bottom nav */
 nav{
@@ -268,6 +268,15 @@ nav button.ping::after{
   background:hsl(var(--h) 30% 20%);
 }
 .c-art svg{width:100%;height:100%;display:block}
+.c-art::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 .45cqw #fff1bdad,inset 0 0 3.5cqw #42180936}
+.card:is(.r-R,.r-S,.r-H,.r-X) .c-art::before{
+  --corner:linear-gradient(135deg,#fff1ad 0 25%,#ac6b23 28% 34%,transparent 36%);
+  background:var(--corner) left top/10cqw 10cqw no-repeat,
+    linear-gradient(-135deg,#fff1ad 0 25%,#ac6b23 28% 34%,transparent 36%) right top/10cqw 10cqw no-repeat,
+    linear-gradient(45deg,#fff1ad 0 25%,#ac6b23 28% 34%,transparent 36%) left bottom/10cqw 10cqw no-repeat,
+    linear-gradient(-45deg,#fff1ad 0 25%,#ac6b23 28% 34%,transparent 36%) right bottom/10cqw 10cqw no-repeat;
+}
+
 .c-line{
   font:700 5.2cqw/1.15 var(--body);text-transform:uppercase;letter-spacing:.4cqw;
   padding:1.1cqw 2cqw;border-radius:2cqw;
@@ -277,7 +286,7 @@ nav button.ping::after{
 }
 .c-foot{
   display:flex;justify-content:space-between;align-items:center;
-  font:700 4.6cqw/1 var(--mono);padding:0 1.4cqw .6cqw;opacity:.72;
+  font:700 4.8cqw/1 var(--mono);padding:0 1.4cqw .6cqw;opacity:.86;
 }
 
 /* rarity treatments */
@@ -445,7 +454,24 @@ nav button.ping::after{
   font:700 9cqw/1 var(--mono);
 }
 
-/* Album detail stays above the scrolled binder. */
+/* Album */
+#sheet .box:has(.book-tools){height:92%;background:#102f36;color:#fff4d1;overflow:hidden;padding-bottom:12px}
+#sheet .box:has(.book-tools) h2{color:#ffe09f;padding-right:28px}
+#sheet .box:has(.book-tools)>.sub{color:#c3dad5}
+.book-tools{flex:none;background:#102f36;display:flex;gap:7px;padding:4px 0 8px}
+.book-tools select,.book-tools button{border-radius:8px;font:800 14px var(--body);border:1px solid #d5ad61;min-height:42px}
+.book-tools select{flex:1;min-width:0;padding:0 10px;background:#fff2cf;color:#183541}
+.book-tools button{width:42px;background:#19474d;color:#ffdd99;font-size:23px}
+.book-page{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#d4a961 #43261b;border-radius:10px;background:#573325;padding:12px;border:1px solid #ce9c61;box-shadow:inset 0 0 0 4px #693f2f}
+.book-page>.row{font-size:12px;margin:2px 3px 14px}
+.book-page h3,.book-page .cell .cap{color:#ffe1ac}
+.book-page .blank .in{font:800 15cqw/1 var(--display);color:#e0ba8a;background:repeating-linear-gradient(45deg,#351f1a 0 3px,#3e261c 3px 6px);border:1.6cqw solid #815237;box-shadow:inset 0 0 0 2cqw #37221a,inset 0 0 0 2.8cqw #a37049}
+.book-page .blank .in::before,.book-page .blank .in::after{content:"✦";font-size:9cqw;color:#976c44}
+.book-page .grid{gap:10px}
+.book-page .cell{padding:3px;box-shadow:0 0 0 1px #e6ac704d,inset 0 1px 5px #1e0f0b5c;border-radius:7px}
+.book-page .cell:not(button){background:#43261b}
+.book-page .cell:not(button) .card{margin:auto}
+
 .secret-no{
   display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;
   padding:.24em .55em;border-radius:1em;background:linear-gradient(115deg,#c98929,#fff3a6 44%,#e6a739);
@@ -455,14 +481,14 @@ nav button.ping::after{
 .album-slot .cap{text-align:center}
 #detail{
   position:fixed;inset:0;margin:auto;padding:16px;border:0;width:100%;height:100%;
-  max-width:480px;max-height:none;background:radial-gradient(ellipse at 50% 40%,#264673,#0e172c 76%);
+  max-width:480px;max-height:none;background:radial-gradient(ellipse at 50% 40%,#225a5b,#081e2b 76%);
   color:#fff;overscroll-behavior:contain;
 }
 #detail::backdrop{background:#0e172ce8}
 #detail[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px}
 #detail .x{width:44px;height:44px}
 #detail figure{width:min(100%,360px,calc((100dvh - 200px) / 1.4));min-width:154px;flex:none;touch-action:pan-y pinch-zoom}
-#detail figcaption{font-weight:700;text-align:center;margin:0 -8px 18px;line-height:1.45}
+#detail figcaption{font-weight:700;color:#fce0a5;text-align:center;margin:0 -8px 18px;line-height:1.45}
 #detail .turn{width:46px;height:46px;border-radius:50%;background:#ffffff20;font-size:24px}
 #detail .turn:disabled{opacity:.3}
 #detail .num{font-size:13px;text-align:center;min-width:110px}
@@ -501,10 +527,7 @@ button.cell:active{transform:scale(.96)}
   color:var(--mute);transition:background .16s,color .16s,box-shadow .16s;
 }
 .seg .num{display:block;font-size:10px;margin-top:4px;letter-spacing:-.25px}
-.seg button.on{
-  background:var(--sticker);color:var(--ink);
-  box-shadow:0 2px 6px rgba(15,24,42,.2);
-}
+
 
 /* feed */
 .feed{display:flex;flex-direction:column;gap:9px}
@@ -596,6 +619,8 @@ button.cell:active{transform:scale(.96)}
   box-shadow:0 -12px 36px rgba(8,14,32,.32),inset 0 1px 0 #fff;
   border-top:3px solid var(--brass);
 }
+#sheet .box>.x+h2{padding-right:36px;overflow-wrap:anywhere}
+#sheet .box{scrollbar-width:thin}
 #sheet .box::before{
   content:"";width:38px;height:4px;border-radius:999px;
   background:rgba(19,29,48,.16);
@@ -669,7 +694,7 @@ button.cell:active{transform:scale(.96)}
 .pc.gone{transform:translateX(-152%) rotate(-22deg);opacity:0}
 .pc.charge .b{animation:lift var(--hold) ease-in-out both}
 @keyframes lift{50%{transform:translateY(-3%) scale(1.04);filter:drop-shadow(0 6px 12px #fff3ac66)}}
-.pc.big:not(.gone){transform:scale(1.045)}
+.pc.big:not(.gone){filter:drop-shadow(0 10px 24px #080f1855)}
 #rip.hitH .hint{color:#95ffed}
 #rip.hitS .hint{color:#ffe49e}
 .cf{
@@ -769,7 +794,7 @@ main[data-page="events"]>.panel:has([data-a="friendly"]){
   background:linear-gradient(130deg,#194e50,#0c2836);--mute:#e7e4d7;box-shadow:inset 0 0 0 3px #ffffff15;
 }
 main[data-page="events"] .panel:has([data-a="friendly"]) h3{color:#ffdc84}
-.btn[disabled],main[data-page="events"] .btn[disabled]{background:#e2d9c6;color:#625b50;box-shadow:inset 0 0 0 1px #91877755;opacity:1;filter:none}
+.btn[disabled]{background:#e2d9c6;color:#625b50;box-shadow:inset 0 0 0 1px #91877755;opacity:1;filter:none}
 
 main[data-page="stats"] .tile{background:linear-gradient(#16464b,#0d333c);border:1px solid #c89a55}
 main[data-page="stats"] .tile b{color:#ffdc84}
@@ -835,7 +860,7 @@ main[data-page="stats"] .tile span{color:#fffbef}
 }
 .bracket{
   font:600 11px/1.65 var(--body);color:var(--mute);
-  background:#f5f8fc;padding:8px 10px;border-radius:9px;
+  background:var(--felt-hi);padding:8px 10px;border-radius:9px;
   border:1px solid rgba(19,29,48,.08);
 }
 .bracket b{color:var(--sticker)}
@@ -843,13 +868,29 @@ main[data-page="stats"] .tile span{color:#fffbef}
 /* duel arena polish */
 .duel-bar{
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
-  background:linear-gradient(160deg,#1a2742,#111a2e);color:#fff;
+  background:linear-gradient(160deg,#165254,#0c2836);color:#fff;border:1px solid var(--brass);
   padding:11px 14px;border-radius:14px;
   box-shadow:0 6px 16px -4px rgba(12,20,40,.3),inset 0 1px 0 rgba(255,255,255,.12);
 }
 .duel-side{display:flex;flex-direction:column;gap:2px}
+.duel-bar{grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr) 38px}
+.duel-bar .portrait{width:36px}
+.duel-bar img{justify-self:center;object-fit:cover}
+#sheet .box:has(.duel-bar){background:linear-gradient(160deg,#fff3d4,#e9cf9f);gap:10px}
+.duel-opp .card{transform:rotate(-3deg)}
+.duel-rule{font-size:13px;font-weight:700;color:var(--sea)}
+.duel-rule summary{cursor:pointer}
+.duel-rule p{margin-top:5px;font-weight:400}
+.duel-bar+.duel-round{animation:rise .24s ease both}
+.duel-hand{background:linear-gradient(150deg,#1d5152,#0d303c);padding:12px 9px;border-radius:12px;border:2px solid #b58039;box-shadow:inset 0 2px 6px #0005}
+.duel-hand .cell .cap{color:#ffe8b3;text-align:center;font-size:12px}
+.duel-hand .blank{opacity:.3}
+.duel-hand .cell:has(.adv-pill) .card{box-shadow:0 0 0 2px #90ffbe,0 0 10px #70f4b888}
+.duel-hand .adv-pill{background:#96efb4;color:#13372b}
+@media(max-width:350px){.duel-bar{padding-inline:7px;gap:4px}.duel-hand{padding-inline:6px}}
+
 .duel-side.r{text-align:right}
-.duel-side small{font:700 9.5px/1 var(--body);color:#9bb0cf;text-transform:uppercase;letter-spacing:.6px}
+.duel-side small{font:700 9.5px/1 var(--body);color:#f4d395;text-transform:uppercase;letter-spacing:.6px}
 .duel-side b{font:400 22px/1 var(--display);color:#fff}
 .duel-vs{
   font:700 11px/1 var(--body);color:#ffd452;
@@ -863,7 +904,7 @@ main[data-page="stats"] .tile span{color:#fffbef}
 .duel-round.win{box-shadow:var(--sh-panel),inset 0 0 0 1.5px rgba(21,128,61,.3)}
 .duel-round.loss{box-shadow:var(--sh-panel),inset 0 0 0 1.5px rgba(220,38,38,.28)}
 .duel-opp{
-  background:linear-gradient(135deg,#fff,#eef3fa);border-radius:14px;padding:12px;
+  background:linear-gradient(135deg,#fff8e4,#ffe5b4);border-radius:14px;padding:12px;
   box-shadow:var(--sh-panel);
 }
 .adv-pill{
@@ -975,7 +1016,7 @@ const DE={
  "Buy 1":"1 kaufen","Box of 10 · {}":"10er-Box · {0}","Rip a pack":"Pack öffnen","Rip 5":"5 öffnen",
  "On the counter for sale":"Liegt zum Verkauf aus","Held back from customers":"Für Kunden zurückgehalten",
  /* stock */
- "Binder":"Album","Close":"Schließen","Previous card":"Vorige Karte","Next card":"Nächste Karte","Flip next card":"Nächste Karte umdrehen","Found":"Gefunden",
+ "Match rules":"Spielregeln","Binder":"Album","Card set":"Kartenset","Previous set":"Voriges Set","Next set":"Nächstes Set","Close":"Schließen","Previous card":"Vorige Karte","Next card":"Nächste Karte","Flip next card":"Nächste Karte umdrehen","Found":"Gefunden",
  "Singles":"Einzelkarten","Case":"Vitrine","Back":"Lager","Auction":"Auktion",
  "Customers only buy singles from the case. An orange sticker means you're 30% or more over market.":"Kunden kaufen Einzelkarten nur aus der Vitrine. Ein oranges Preisschild heißt: Du liegst 30% oder mehr über Marktwert.",
  "The case is empty.":"Die Vitrine ist leer.","Move cards in from the backroom, or let the shop pick your best ones.":"Hol Karten aus dem Lager, oder lass den Laden deine besten aussuchen.",
@@ -2153,9 +2194,9 @@ A.unauction=d=>{const it=S.inv.find(i=>i.id==d.id);if(it){it.st="box";save()}A.c
 A.hire=d=>{const u=STAFF[d.k];if(S.staff[d.k]||u.lvl>S.lvl||S.cash<u.w*3)return;money(-u.w*3);S.staff[d.k]=1;if(d.k==="grader")S.grades+=3;snd("rare");toast(tr`${tx(u.n)} starts today`);save();render(1)};
 A.fire=d=>{S.staff[d.k]=0;S.grades=Math.min(S.grades,gradeCap());save();render(1)};
 A.wish=d=>{const w=S.wants.find(x=>x.k===d.k),it=w&&wishCopy(w);if(!it)return;const p=Math.round(val(it)*150)/100;S.inv=S.inv.filter(i=>i!==it);S.wants=S.wants.filter(x=>x!==w);money(p);recSale(it,p);tt("single",p);gainXp(12);st("wish");snd("holo");toast(tr`${w.who} is thrilled · +${fmt(p)}`);save();render(1)};
-A.goals=()=>sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tr`Goals`}</h2><p class="sub">${tr`Each one pays a cash bonus the moment you hit it.`}</p>${GOALS.map(g=>`<div class="kv"><span class="${S.goals[g.k]?"up":""}">${S.goals[g.k]?"✓ ":""}${tx(g.n)}</span><b class="num">${fmt(g.r)}</b></div>`).join("")}`);
-A.market=()=>sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tr`Market board`}</h2>`+marketH());
-A.moveshop=()=>sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tr`Move the shop`}</h2><p class="sub">${tr`A better address brings more people, or richer ones. The landlord wants more every night.`}</p>${LOCS.map(l=>{const cur=l.k===S.loc,lock=l.lvl>S.lvl,fee=Math.max(60,l.cost);return`<div class="panel"><div class="row"><div class="grow"><b>${tx(l.n)}</b><div class="sub">${tx(l.d)}</div></div>${cur?`<span class="tag label pale">${tr`YOU ARE HERE`}</span>`:""}</div>
+A.goals=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`Goals`}</h2><p class="sub">${tr`Each one pays a cash bonus the moment you hit it.`}</p>${GOALS.map(g=>`<div class="kv"><span class="${S.goals[g.k]?"up":""}">${S.goals[g.k]?"✓ ":""}${tx(g.n)}</span><b class="num">${fmt(g.r)}</b></div>`).join("")}`);
+A.market=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`Market board`}</h2>`+marketH());
+A.moveshop=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`Move the shop`}</h2><p class="sub">${tr`A better address brings more people, or richer ones. The landlord wants more every night.`}</p>${LOCS.map(l=>{const cur=l.k===S.loc,lock=l.lvl>S.lvl,fee=Math.max(60,l.cost);return`<div class="panel"><div class="row"><div class="grow"><b>${tx(l.n)}</b><div class="sub">${tx(l.d)}</div></div>${cur?`<span class="tag label pale">${tr`YOU ARE HERE`}</span>`:""}</div>
    <div class="tiles"><div class="tile"><b>${l.cust?"+"+l.cust:"±0"}</b><span>${tr`customers a day`}</span></div><div class="tile"><b>${l.wtp===1?"±0":"+"+Math.round((l.wtp-1)*100)+"%"}</b><span>${tr`what they'll pay`}</span></div><div class="tile"><b>${fmt(BAL.rent0+BAL.rent1*S.lvl+l.rent)}</b><span>${tr`rent a night`}</span></div></div>
    <div class="sub">${tr`${Math.round(l.pk*100)}% come for sealed packs, ${Math.round((.82-l.pk)*100)}% for singles, the rest to sell.`}</div>
    ${cur?"":lock?`<div class="sub">${tr`Landlords here want a shop with level ${l.lvl} reputation.`}</div>`:`<button class="btn" data-a="reloc" data-k="${l.k}" ${S.cash<fee||running?"disabled":""}>${tr`Move here · ${fmt(fee)}`}</button>`}</div>`}).join("")}`);
@@ -2166,7 +2207,7 @@ A.vsell=d=>{const x=S.vault[+d.i];if(!x)return;const v=vaultVal(x);S.vault.splic
 A.vopen=d=>{const x=S.vault[+d.i];if(!x)return;S.vault.splice(+d.i,1);S.packs[x.s]+=36;toast(tr`36 ${SETBY[x.s].n} packs on the shelf`);save();render(1)};
 
 A.close=()=>{$("#sheet").classList.remove("on");render(1)};
-A.reset=()=>{if(running)return;sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tr`Start over?`}</h2><p class="sub">${tr`Your shop, cards, cash and progress are wiped and you begin again on day 1 with $80. This cannot be undone.`}</p><button class="btn hot" data-a="resetyes">${tr`Yes, start over`}</button><button class="btn ghost" data-a="close">${tr`Keep playing`}</button>`)};
+A.reset=()=>{if(running)return;sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`Start over?`}</h2><p class="sub">${tr`Your shop, cards, cash and progress are wiped and you begin again on day 1 with $80. This cannot be undone.`}</p><button class="btn hot" data-a="resetyes">${tr`Yes, start over`}</button><button class="btn ghost" data-a="close">${tr`Keep playing`}</button>`)};
 A.resetyes=()=>{if(running)return;const m=S.mute,mu=S.music;fresh();S.mute=m;S.music=mu;feed=[];D=null;pending=null;rip=null;tab="counter";stockTab="case";sceneSig="";save();$("#sheet").classList.remove("on");render();toast(tr`New game started`)};
 A.lang=()=>{LANG=LANG==="de"?"en":"de";try{localStorage.setItem("packrat-lang",LANG)}catch(e){}document.documentElement.lang=LANG;sceneSig="";render(1)};
 A.move=d=>{const it=S.inv.find(i=>i.id==d.id);if(!it)return;
@@ -2191,7 +2232,7 @@ A.grade=async d=>{const it=S.inv.find(i=>i.id==d.id);if(!it||it.g||S.grades<1||S
   if(it.cond>=9)snd(it.cond===10?"secret":"holo");if(it.cond===10){buzz([40,40,120]);gainXp(10);st("ten");save()}
   $("#gres").innerHTML=`<div class="panel" style="align-items:center;text-align:center"><div style="font:400 54px/1 var(--display);color:${it.cond>=9?"var(--sticker)":it.cond>=7?"var(--paper)":"var(--bad)"}">${it.cond}</div><b>${GN[it.cond]}</b><div class="sub">${tr`Slabbed and worth <b class="num">${fmt(v)}</b> now.`}</div></div><button class="btn" data-a="item" data-id="${it.id}" style="width:100%;margin-top:12px">${tr`Nice`}</button>`};
 function openItem(id){const it=S.inv.find(i=>i.id===id);if(!it)return A.close();const c=CARDS[it.k],v=val(it),same=S.inv.filter(i=>i.k===it.k).length,m=S.mkt[it.k]||1;
-  let h=`<button class="x" data-a="close" aria-label="Close">✕</button><div class="row" style="align-items:flex-start"><div style="width:44%;flex:none">${cardH(c,it)}</div><div class="grow" style="display:flex;flex-direction:column;gap:6px"><h2>${c.name}</h2><div class="sub">${c.set.n} · ${RN[c.r]} · ${tx(c.el.n)}</div>
+  let h=`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${c.name}</h2><div class="row" style="align-items:flex-start"><div style="width:44%;flex:none">${cardH(c,it)}</div><div class="grow" style="display:flex;flex-direction:column;gap:6px"><div class="sub"><b>${c.set.n}</b> · ${RN[c.r]} · ${tx(c.el.n)}</div>
    <div class="kv"><span>${tr`Condition`}</span><b>${it.g?"PRG "+it.cond+" "+GN[it.cond]:brk(it.cond)}</b></div><div class="kv"><span>${tr`Market value`}</span><b class="num">${fmt(v)}</b></div><div class="kv"><span>${tr`Trend`}</span><b class="num ${m>1.05?"up":m<.95?"down":""}">${m>=1?"+":""}${Math.round((m-1)*100)}%</b></div><div class="kv"><span>${tr`${tx(c.el.n)} demand`}</span><b class="${S.dem[c.el.k]>=1.1?"up":S.dem[c.el.k]<.9?"down":""}">${demWord(S.dem[c.el.k])}</b></div><div class="kv"><span>${tr`You own`}</span><b class="num">${same}</b></div></div></div>`;
   if(it.st==="auc")return sheet(h+`<div class="panel"><b>${tr`At auction, ${plu(it.ad,"day")} to go.`}</b><div class="sub">${tr`Expect roughly ${fmt(v*.51)} to ${fmt(v*1.15)} after the 15% fee.`}</div></div><button class="btn ghost" data-a="unauction" data-id="${id}">${tr`Pull the listing`}</button>`);
   if(it.st==="case")h+=`<div class="panel"><div class="row"><h3 class="grow">${tr`Your sticker`}</h3><span class="tag" style="font-size:16px">${fmt(it.p)}</span><span class="sub num">${tr`${Math.round(it.p/v*100)}% of market`}</span></div>
@@ -2202,13 +2243,30 @@ function openItem(id){const it=S.inv.find(i=>i.id===id);if(!it)return A.close();
   if(v>=5&&it.st!=="mine")h+=`<button class="btn ghost" data-a="auction" data-id="${id}">${tr`List at auction · 3 days`}</button>`;
   sheet(h)}
 function sheet(h){const s=$("#sheet");s.innerHTML=`<div class="box" style="position:relative">${h}</div>`;s.classList.add("on")}
-A.binder=()=>sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`The binder`}</h2><p class="sub">${tr`Every card you've ever had in your hands.`}</p>
-  ${SETS.map(s=>{
-    const set=BYSET[s.k],got=set.filter(c=>S.seen[c.k]).length;
-    return `<h3 style="margin-top:6px">${s.n} · 24 + 1</h3><div class="sub">${tx("Found")} · ${got}/${set.length}</div>
-      <div class="grid four">${set.map(c=>S.seen[c.k]?
-        `<button class="cell album-slot" aria-haspopup="dialog" data-a="inspect" data-k="${c.k}" aria-label="${c.name} · ${c.no}">${cardH(c)}<span class="cap">${c.r==="X"?"✦ ":""}${String(c.no).padStart(2,"0")}</span></button>`:
-        `<div class="cell"><span class="card blank"><span class="in">${c.r==="X"?"✦":String(c.no).padStart(2,"0")}</span></span></div>`).join("")}</div>`}).join("")}`);
+let albumIndex=0;
+A.binder=()=>{
+  sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tr`The binder`}</h2>
+    <p class="sub">${tr`Every card you've ever had in your hands.`}</p>
+    <div class="book-tools">
+      <button aria-label="${tx("Previous set")}">‹</button>
+      <select aria-label="${tx("Card set")}">${SETS.map(s=>`<option>${s.n} · ${BYSET[s.k].filter(c=>S.seen[c.k]).length}/25</option>`).join("")}</select>
+      <button aria-label="${tx("Next set")}">›</button>
+    </div><div class="book-page"></div>`);
+  const box=$("#sheet .box"),select=box.querySelector("select"),[prev,next]=box.querySelectorAll(".book-tools button");
+  function turn(i){
+    albumIndex=select.selectedIndex=(i+SETS.length)%SETS.length;
+    const s=SETS[albumIndex],set=BYSET[s.k],got=set.filter(c=>S.seen[c.k]).length;
+    box.querySelector(".book-page").innerHTML=`
+      <div class="row"><h3 class="grow">${s.k.toUpperCase()} · 24 + 1</h3><span>${tx("Found")} · ${got}/25</span></div>
+      <div class="grid">${set.map(c=>{
+        const no=String(c.no).padStart(2,"0");
+        return S.seen[c.k]?
+          `<button class="cell album-slot" aria-haspopup="dialog" data-a="inspect" data-k="${c.k}" aria-label="${c.name} · ${no}">${cardH(c)}<span class="cap">${c.r==="X"?"✦ ":""}${no}</span></button>`:
+          `<div class="cell"><span class="card blank"><span class="in">${c.r==="X"?"✦":no}</span></span></div>`}).join("")}</div>`;
+    box.querySelector(".book-page").scrollTop=0}
+  select.onchange=()=>turn(select.selectedIndex);
+  prev.onclick=()=>turn(albumIndex-1);next.onclick=()=>turn(albumIndex+1);
+  turn(albumIndex)};
 A.inspect=d=>{
   const list=SETS.flatMap(s=>BYSET[s.k]).filter(c=>S.seen[c.k]),view=$("#detail");
   let i=list.findIndex(c=>c.k===d.k),start;
@@ -2236,7 +2294,7 @@ A.inspect=d=>{
 /* deals */
 function buyDeal(d,price){money(-price);tt("deal",price);S.deals=S.deals.filter(x=>x!==d);const got=d.cards.map(([k,c])=>addItem(k,c));const tv=got.reduce((a,[i])=>a+val(i),0);
   const top=got.slice().sort((a,b)=>val(b[0])-val(a[0])).slice(0,6);const hit=CARDS[top[0][0].k].r;snd(hit==="X"?"ultra":hit==="S"?"secret":hit==="H"?"holo":"rare");gainXp(5);save();
-  sheet(`<button class="x" data-a="close" aria-label="Close">✕</button><h2>${tv>price*1.3?tr`What a haul`:tv>price*.8?tr`Fair enough`:tr`Ouch`}</h2><p class="sub">${tr`${d.cards.length} cards for ${fmt(price)}. Raw market value about <b class="num ${tv>price?"up":"down"}">${fmt(tv)}</b>. It's all in the backroom.`}</p><h3>${tr`Best finds`}</h3><div class="grid">${top.map(([i,n])=>cellH(i,{value:1,isNew:n})).join("")}</div><button class="btn" data-a="close">${tr`Into the backroom`}</button>`)}
+  sheet(`<button class="x" data-a="close" aria-label="${tx("Close")}">✕</button><h2>${tv>price*1.3?tr`What a haul`:tv>price*.8?tr`Fair enough`:tr`Ouch`}</h2><p class="sub">${tr`${d.cards.length} cards for ${fmt(price)}. Raw market value about <b class="num ${tv>price?"up":"down"}">${fmt(tv)}</b>. It's all in the backroom.`}</p><h3>${tr`Best finds`}</h3><div class="grid">${top.map(([i,n])=>cellH(i,{value:1,isNew:n})).join("")}</div><button class="btn" data-a="close">${tr`Into the backroom`}</button>`)}
 A.deal=d=>{const x=S.deals.find(i=>i.id==d.id);if(!x||S.cash<x.ask)return;
   if(x.box){money(-x.ask);tt("deal",x.ask);S.packs[x.box.s]+=x.box.n;S.deals=S.deals.filter(i=>i!==x);snd("holo");toast(tr`${x.box.n} ${SETBY[x.box.s].n} packs are yours. They are on the Packs tab.`);save();return render(1)}
   buyDeal(x,x.ask)};
@@ -2353,11 +2411,11 @@ let duelS=null;
 function duel(who,T){return new Promise(res=>{const mi=inSt("mine"),hand=(mi.length>=3?mi:S.inv.filter(i=>i.st==="case"||i.st==="box"||i.st==="mine")).sort((a,b)=>CARDS[b.k].pow-CARDS[a.k].pow).slice(0,4).map(i=>CARDS[i.k]),pool=unlocked().flatMap(s=>BYSET[s.k]);
   duelS={who,res,hand,opp:[...{locals:"UUR",champ:"RRH",regional:"RHS",national:"HHS",world:"HSS"}[T.k]].map(r=>pick(pool.filter(c=>c.r===r))),rd:0,sc:[0,0],last:null};renderDuel()})}
 function renderDuel(){const d=duelS,over=d.sc[0]>=2||d.sc[1]>=2||d.rd>=3,o=d.opp[Math.min(d.rd,2)],L=d.last;
-  sheet(`<h2>${tr`Exhibition match`}</h2><p class="sub">${tr`Best of three. Higher power takes the round, with a little luck on top. Ember › Grove › Volt › Tide › Shade › Ember: beating their type is worth +50.`}</p>
-  <div class="duel-bar"><div class="duel-side"><small>${tr`House Deck`}</small><b>${d.sc[0]}</b></div><div class="duel-vs">VS</div><div class="duel-side r"><small>${d.who}</small><b>${d.sc[1]}</b></div></div>
+  sheet(`<h2>${tr`Exhibition match`}</h2><details class="duel-rule" ${L||over?"":"open"}><summary>${tx("Match rules")}</summary><p class="sub">${tr`Best of three. Higher power takes the round, with a little luck on top. Ember › Grove › Volt › Tide › Shade › Ember: beating their type is worth +50.`}</p></details>
+  <div class="duel-bar"><img class="portrait" src="art/crest.webp" alt=""><div class="duel-side"><small>${tr`House Deck`}</small><b>${d.sc[0]}</b></div><div class="duel-vs">VS</div><div class="duel-side r"><small>${d.who}</small><b>${d.sc[1]}</b></div>${face(d.who)}</div>
   ${L?`<div class="duel-round ${L.w?"win":"loss"}"><div class="row"><div style="width:28%">${cardH(L.m)}</div><div class="grow" style="text-align:center"><div class="num" style="font-size:21px;letter-spacing:-.5px">${L.mp} : ${L.op}</div><b class="${L.w?"up":"down"}">${L.w?tr`Round to you`:tr`Round to ${d.who}`}</b></div><div style="width:28%">${cardH(L.o)}</div></div></div>`:""}
   ${over?`<div class="panel" style="align-items:center;text-align:center"><h2>${d.sc[0]>d.sc[1]?tr`The house deck wins!`:tr`Beaten fair and square`}</h2></div><button class="btn big" data-a="duelend">${tr`Back to the shop`}</button>`:
-   `<h3>${tr`${d.who} plays`}</h3><div class="duel-opp"><div class="row"><div style="width:34%">${cardH(o)}</div><div class="grow sub"><b style="color:var(--paper);font-size:15px">${o.name}</b><br><span class="num">${tr`Power ${o.pow}`}</span> · <span class="dot" style="--h:${o.el.h}"></span>${tx(o.el.n)}<br>${tr`${tx(o.el.n)} beats ${tx(ELS.find(e=>e.k===BEATS[o.el.k]).n)}`}</div></div></div><h3>${tr`Pick your card`}</h3><div class="grid four">${d.hand.map((c,i)=>c?`<button class="cell" data-a="duelpick" data-i="${i}">${cardH(c)}<span class="cap">${c.pow}${BEATS[c.el.k]===o.el.k?'<span class="adv-pill">+50</span>':""}</span></button>`:`<div class="cell"><span class="card blank"><span class="in">–</span></span></div>`).join("")}</div>`}`)}
+   `<h3>${tr`${d.who} plays`}</h3><div class="duel-opp"><div class="row"><div style="width:34%">${cardH(o)}</div><div class="grow sub"><b style="color:var(--paper);font-size:15px">${o.name}</b><br><span class="num">${tr`Power ${o.pow}`}</span> · <span class="dot" style="--h:${o.el.h}"></span>${tx(o.el.n)}<br>${tr`${tx(o.el.n)} beats ${tx(ELS.find(e=>e.k===BEATS[o.el.k]).n)}`}</div></div></div><h3>${tr`Pick your card`}</h3><div class="grid four duel-hand">${d.hand.map((c,i)=>c?`<button class="cell" data-a="duelpick" data-i="${i}">${cardH(c)}<span class="cap">${c.pow}${BEATS[c.el.k]===o.el.k?'<span class="adv-pill">+50</span>':""}</span></button>`:`<div class="cell"><span class="card blank"><span class="in">–</span></span></div>`).join("")}</div>`}`)}
 A.duelpick=x=>{const d=duelS;if(!d)return;const m=d.hand[+x.i],o=d.opp[d.rd];if(!m||!o)return;d.hand[+x.i]=null;
   const mp=Math.round(m.pow+(BEATS[m.el.k]===o.el.k?50:0)+rnd(40)),op=Math.round(o.pow+(BEATS[o.el.k]===m.el.k?50:0)+rnd(40)),w=mp>=op;d.sc[w?0:1]++;d.rd++;d.last={m,o,mp,op,w};snd(w?"rare":"no");renderDuel()};
 A.duelend=()=>{const d=duelS;if(!d)return;duelS=null;$("#sheet").classList.remove("on");$("#sheet").innerHTML="";d.res(d.sc[0]>d.sc[1])};

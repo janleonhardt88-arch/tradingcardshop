@@ -1,6 +1,6 @@
 # Pack Rat Card Shop
 
-A mobile trading card shop game in a single file. Open `index.html` in a phone browser.
+A mobile trading card shop game. Open `index.html` in a phone browser and keep the `art/` folder beside it. The game logic and interface live in one HTML file.
 
 - Rip packs or sell them sealed
 - Price singles in the display case, toss commons in the bulk bin
@@ -8,4 +8,4 @@ A mobile trading card shop game in a single file. Open `index.html` in a phone b
 - Buy collections sight unseen
 - Host tournaments that drive demand for a format
 
-No build step, no dependencies. Progress saves in the browser.
+No build step. Progress saves in the browser. The service worker caches the illustrations for offline play after the first successful load over HTTPS or localhost. See [ART.md](ART.md) for the illustration sheets and prompts.
